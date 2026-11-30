@@ -84,10 +84,8 @@
     }, { root: $('.facts'), threshold: [0.55, 0.8] });
     facts.forEach((f) => io.observe(f));
 
-    // Las imágenes lazy cambian el alto de la página: recalcula los triggers.
-    let espera;
-    const recalcular = () => { clearTimeout(espera); espera = setTimeout(() => ScrollTrigger.refresh(), 250); };
-    $$('img[loading="lazy"]').forEach((img) => { if (!img.complete) img.addEventListener('load', recalcular, { once: true }); });
+    // Las imágenes llevan width/height en el HTML y reservan su espacio desde el inicio.
+    // Así evitamos refrescar todos los triggers cada vez que termina una descarga lazy.
   }
 
   /* ---------------------------------------------------------
@@ -148,7 +146,7 @@
 
     // Giro idle muy lento + giro ligado al scroll (en el contenedor).
     gsap.to(pizza, { rotation: '+=360', duration: 180, ease: 'none', repeat: -1, delay: retraso + 1.7, scrollTrigger: enPantalla('#inicio') });
-    gsap.to('.plato__pizza-rotacion', { rotation: 90, ease: 'none', scrollTrigger: { trigger: '#inicio', start: 'top top', end: 'bottom top', scrub: 0.8 } });
+    if (c.desktop) gsap.to('.plato__pizza-rotacion', { rotation: 90, ease: 'none', scrollTrigger: { trigger: '#inicio', start: 'top top', end: 'bottom top', scrub: true } });
 
     // La mascota saluda como muñeco: ±8° con pausas.
     gsap.to(mascota, {
@@ -192,12 +190,12 @@
      3. Banda roja: velocidad y dirección según el scroll
      --------------------------------------------------------- */
   function initBanda(c, limpiar) {
-    const loop = gsap.to('.banda__track', { xPercent: -50, duration: c.movil ? 22 : 28, ease: 'none', repeat: -1 });
+    const loop = gsap.to('.banda__track', { xPercent: -50, duration: c.movil ? 32 : 28, ease: 'none', repeat: -1, paused: true });
     loop.totalTime(loop.duration() * 100); // margen para poder ir en reversa
     let direccion = 1;
     let impulso = 0;
     let actual = 1;
-    ScrollTrigger.create({
+    const velocidad = ScrollTrigger.create({
       start: 0, end: 'max',
       onUpdate: (self) => {
         direccion = self.direction;
@@ -209,8 +207,15 @@
       actual += (direccion * (1 + impulso) - actual) * 0.08;
       loop.timeScale(actual);
     };
-    gsap.ticker.add(tick);
-    limpiar(() => gsap.ticker.remove(tick));
+    const visibilidad = ScrollTrigger.create({
+      trigger: '.banda', start: 'top bottom', end: 'bottom top',
+      onToggle: (self) => {
+        if (self.isActive) { loop.resume(); gsap.ticker.add(tick); }
+        else { loop.pause(); gsap.ticker.remove(tick); }
+      },
+    });
+    if (visibilidad.isActive) { loop.resume(); gsap.ticker.add(tick); }
+    limpiar(() => { gsap.ticker.remove(tick); visibilidad.kill(); velocidad.kill(); loop.kill(); });
   }
 
   /* ---------------------------------------------------------
@@ -295,15 +300,18 @@
     gsap.set([...numeros.slice(1), ...lineas.slice(1)], { yPercent: 125 });
     gsap.set(etiqueta, { autoAlpha: 0 });
 
+    let pasoAnterior = -1;
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: seccion,
         start: () => `top ${pinTop}px`,
-        end: () => `+=${innerHeight * (c.movil ? 2.8 : 4.2)}`,
-        pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true,
+        end: () => `+=${innerHeight * (c.movil ? 2.5 : 3.6)}`,
+        pin: true, scrub: 0.3, anticipatePin: 1, invalidateOnRefresh: true,
         onUpdate: () => {
           const paso = Math.min(3, Math.floor(tl.time() + 0.25));
+          if (paso === pasoAnterior) return;
+          pasoAnterior = paso;
           marcas.forEach((m, i) => m.classList.toggle('activo', i <= paso));
         },
       },
@@ -365,7 +373,7 @@
 
     // Margherita: parallax interno + etiqueta que se pega como sticker.
     const marco = $('.menu-foto__marco');
-    gsap.fromTo($('img', marco), { yPercent: -6, scale: 1.14 }, { yPercent: 6, scale: 1.14, ease: 'none', scrollTrigger: { trigger: marco, start: 'top bottom', end: 'bottom top', scrub: true } });
+    if (c.desktop) gsap.fromTo($('img', marco), { yPercent: -6, scale: 1.14 }, { yPercent: 6, scale: 1.14, ease: 'none', scrollTrigger: { trigger: marco, start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.fromTo('.menu-foto figcaption', { autoAlpha: 0, scale: 1.6, rotation: -26 }, { autoAlpha: 1, scale: 1, rotation: -2, duration: 0.6, delay: 0.3, ease: 'back.out(2.4)', scrollTrigger: unaVez('.menu-foto', 'top 80%') });
 
     // Pestañas (celular): el fondo rojo se desliza y el panel entra de lado.
@@ -395,7 +403,7 @@
 
     const ilustracion = $('.cafe-intro__img img');
     gsap.from(ilustracion, { y: 40, autoAlpha: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: unaVez('.cafe-intro__img', 'top 80%') });
-    gsap.fromTo(ilustracion, { yPercent: c.movil ? 4 : 8 }, { yPercent: c.movil ? -4 : -8, ease: 'none', scrollTrigger: { trigger: '.cafe-intro', start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
+    if (c.desktop) gsap.fromTo(ilustracion, { yPercent: 8 }, { yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.cafe-intro', start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.fromTo('.cafe-intro__img p', { clipPath: OCULTO }, { clipPath: ESCRITO, duration: 1.1, delay: 0.5, ease: 'power1.inOut', scrollTrigger: unaVez('.cafe-intro__img', 'top 80%') });
 
     // Tarjetas en cascada (sin transición CSS mientras entran, para no pelear con el hover).
@@ -486,14 +494,16 @@
     gsap.from('.eventos__txt > *', { y: 24, autoAlpha: 0, duration: 0.8, stagger: 0.08, ease: 'expo.out', scrollTrigger: unaVez('#eventos', 'top 75%') });
     const desde = [{ x: -70, y: -30, rotation: -3 }, { x: 70, y: -40, rotation: 3 }, { x: -60, y: 60, rotation: 2 }, { x: 70, y: 50, rotation: -2.5 }];
     const fotos = $$('.collage .foto');
-    const k = c.movil ? 0.5 : 1;
+    const k = c.movil ? 0.45 : 1;
     gsap.from(fotos, {
       x: (i) => desde[i].x * k, y: (i) => desde[i].y * k, rotation: (i) => desde[i].rotation, autoAlpha: 0,
-      duration: 1, stagger: 0.14, ease: 'expo.out', scrollTrigger: unaVez('.collage', 'top 78%'),
+      duration: c.movil ? 0.65 : 0.9, stagger: c.movil ? 0.08 : 0.14, ease: 'expo.out', scrollTrigger: unaVez('.collage', 'top 78%'),
     });
-    // Parallax distinto por columna.
-    gsap.fromTo(fotos.filter((_, i) => i % 2 === 0), { yPercent: 4 * k }, { yPercent: -4 * k, ease: 'none', scrollTrigger: { trigger: '.collage', start: 'top bottom', end: 'bottom top', scrub: 0.7 } });
-    gsap.fromTo(fotos.filter((_, i) => i % 2 === 1), { yPercent: -3 * k }, { yPercent: 7 * k, ease: 'none', scrollTrigger: { trigger: '.collage', start: 'top bottom', end: 'bottom top', scrub: 0.7 } });
+    // El parallax queda solo en escritorio: en móvil el dedo marca el ritmo.
+    if (c.desktop) {
+      gsap.fromTo(fotos.filter((_, i) => i % 2 === 0), { yPercent: 4 }, { yPercent: -4, ease: 'none', scrollTrigger: { trigger: '.collage', start: 'top bottom', end: 'bottom top', scrub: true } });
+      gsap.fromTo(fotos.filter((_, i) => i % 2 === 1), { yPercent: -3 }, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: '.collage', start: 'top bottom', end: 'bottom top', scrub: true } });
+    }
   }
 
   /* ---------------------------------------------------------
@@ -519,9 +529,10 @@
      Global: line boil y cursor
      --------------------------------------------------------- */
   function initLineBoil(c, limpiar) {
+    // El filtro SVG es costoso: queda solo en ilustraciones protagonistas.
     const selector = c.movil
-      ? '.plato__mascota, .facts-head img, .senales__img img:first-child, .footer__marca img'
-      : '.plato__pizza, .plato__mascota, .necesidades__fila img, .anatomia__pizza, .menu-col__head img, .cafe-intro__img img, .tarjeta__img img, .facts-head img, .fact__img img, .senales__img img, .visita__foto img:last-child, .footer__marca img';
+      ? '.plato__mascota, .facts-head img'
+      : '.plato__mascota, .plato__pizza, .facts-head img, .senales__img img:first-child, .footer__marca img';
     const dibujos = $$(selector);
     const ruido = $('#line-boil feTurbulence');
     const visibles = new Set();

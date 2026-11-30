@@ -446,6 +446,7 @@ body::after {
   /* Carruseles deslizables */
   .carrusel {
     display: flex !important; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
     margin: 0 calc(var(--pad-x) * -1); padding: 0 var(--pad-x) 6px; scroll-padding: 0 var(--pad-x);
     border: 0 !important;
   }
