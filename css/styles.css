@@ -454,7 +454,7 @@ body::after {
     margin: 0 calc(var(--pad-x) * -1); padding: 0 var(--pad-x) 6px; scroll-padding: 0 var(--pad-x);
     border: 0 !important;
   }
-  .carrusel > * { flex: 0 0 76%; scroll-snap-align: start; }
+  .carrusel > * { flex: 0 0 76%; min-width: 0; scroll-snap-align: start; }
   .desliza { display: block; }
   .facts .fact { border: var(--linea) !important; min-height: 330px; padding: 22px; }
   .facts-indicador { display: flex; justify-content: center; gap: 7px; margin: 16px 0 4px; }
@@ -485,15 +485,19 @@ body::after {
   .cafe-intro__img img { width: 56%; }
   .lista-mano { grid-template-columns: 1fr; gap: 0; }
   .lista-mano p { padding: 8px 0; font-size: 22px; }
-  .tarjeta { flex-direction: row; align-items: center; gap: 16px; padding: 20px; }
-  .tarjeta__img { height: auto; flex: 0 0 96px; }
-  .tarjeta__img img { max-height: 110px; }
+  /* Tarjetas del café: carrusel deslizable */
+  .tarjetas.carrusel > .tarjeta { flex-basis: 78%; }
+  .tarjeta { gap: 12px; padding: 20px; }
+  .tarjeta__img { height: 120px; justify-content: flex-start; }
+  .tarjeta__img img { max-height: 120px; }
   .tarjeta__titulo { font-size: 26px; }
   .tarjeta .mano { display: none; }
 
   .facts-head { flex-wrap: nowrap; gap: 16px; margin-bottom: 24px; }
   .facts-head img { width: 88px; }
 
+  /* Señales: no se muestra en celular para acortar la página */
+  .seccion--senales { display: none; }
   .senales { gap: 24px; }
   .senales li span:first-child { font-size: 24px; min-width: 26px; }
   .senales li span:last-child { font-size: 22px; }
@@ -510,18 +514,18 @@ body::after {
   .motion-ready .tab { position: relative; z-index: 1; transition: color .3s; }
   .motion-ready .tab[aria-selected="true"] { background: transparent; }
 
-  .collage { gap: 10px; }
-  .collage .foto { aspect-ratio: 4 / 5; }
-  .collage .foto:nth-child(even) { margin-top: 20px; }
+  /* Collage de eventos: carrusel deslizable */
+  .collage.carrusel > .foto { flex-basis: 66%; aspect-ratio: 4 / 5; }
+  .collage .foto:nth-child(even) { margin-top: 0; }
   .eventos { gap: 24px; }
 
   .visita { gap: 32px; padding-bottom: 120px; }
   .visita__foto { margin: 0 8px 24px; }
   .visita__foto .foto { aspect-ratio: 1 / 1; }
   .visita__foto img:last-child { left: -14px; bottom: -30px; width: 130px; }
-  .datos { grid-template-columns: 1fr; gap: 0; padding: 0; }
+  .datos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; padding: 0; }
   .dato { padding: 18px 0; border-bottom: var(--linea-punteada); }
-  .dato__valor { font-size: 22px; }
+  .dato__valor { font-size: 17px; }
   .footer { flex-direction: column; text-align: center; }
   .footer__marca { flex-direction: column; gap: 8px; }
 
