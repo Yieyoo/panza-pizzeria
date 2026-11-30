@@ -108,30 +108,35 @@
       <p class="titulo-block sub">DE UNA VERDADERA PIZZA NAPOLITANA</p>
     </div>
 
-    <div class="anatomia__grid">
-      <div class="anatomia__col anatomia__col--izq">
-        <div class="etiqueta">
-          <p>Tomate:<br>simple y fresco</p>
-          <svg class="flecha" viewBox="0 0 96 40" aria-hidden="true"><path d="M6 6 C 30 4, 64 14, 88 32"/><path d="M77 33 L88 32 L86 21"/></svg>
-        </div>
-        <div class="etiqueta">
-          <svg class="flecha" viewBox="0 0 96 40" aria-hidden="true"><path d="M6 34 C 30 36, 64 26, 88 8"/><path d="M77 7 L88 8 L86 19"/></svg>
-          <p>Masa:<br>fermentación lenta</p>
-        </div>
+    <div class="anatomia__escena" role="group" aria-label="Pizza napolitana desarmada por ingredientes">
+      <div class="anatomia__capas">
+        <figure class="anatomia__capa anatomia__capa--albahaca">
+          <img src="img/ingredientes/albahaca.png" width="1536" height="1024" alt="Hojas frescas de albahaca" loading="lazy" decoding="async">
+        </figure>
+        <figure class="anatomia__capa anatomia__capa--mozzarella">
+          <img src="img/ingredientes/mozzarella.png" width="1752" height="897" alt="Mozzarella fresca en trozos" loading="lazy" decoding="async">
+        </figure>
+        <figure class="anatomia__capa anatomia__capa--tomate">
+          <img src="img/ingredientes/salsa-tomate.png" width="1536" height="1024" alt="Salsa de tomate extendida en una capa" loading="lazy" decoding="async">
+        </figure>
+        <figure class="anatomia__capa anatomia__capa--masa">
+          <img src="img/ingredientes/masa-napolitana.png" width="1536" height="1024" alt="Masa napolitana con borde aireado" loading="lazy" decoding="async">
+        </figure>
       </div>
 
-      <img class="anatomia__pizza" src="img/ilustraciones/napoli.png" width="700" height="700" alt="Pizza Margherita vista desde arriba">
+      <svg class="anatomia__flechas" viewBox="0 0 1000 560" fill="none" aria-hidden="true" focusable="false">
+        <path d="M263 92 C 330 74, 376 90, 435 111"/><path d="m422 99 13 12-17 3"/>
+        <path d="M743 205 C 690 183, 659 185, 620 203"/><path d="m633 193-13 10 16 5"/>
+        <path d="M263 341 C 329 345, 372 334, 430 321"/><path d="m415 314 15 7-13 9"/>
+        <path d="M744 461 C 690 477, 652 466, 611 448"/><path d="m626 444-15 4 8 13"/>
+      </svg>
 
-      <div class="anatomia__col anatomia__col--der">
-        <div class="etiqueta">
-          <p>Albahaca:<br>aroma clásico</p>
-          <svg class="flecha" viewBox="0 0 96 40" aria-hidden="true"><path d="M90 6 C 66 4, 32 14, 8 32"/><path d="M19 33 L8 32 L10 21"/></svg>
-        </div>
-        <div class="etiqueta">
-          <svg class="flecha" viewBox="0 0 96 40" aria-hidden="true"><path d="M90 34 C 66 36, 32 26, 8 8"/><path d="M19 7 L8 8 L10 19"/></svg>
-          <p>Mozzarella:<br>deli y fresco</p>
-        </div>
-      </div>
+      <ol class="anatomia__leyenda">
+        <li class="anatomia__nota anatomia__nota--albahaca"><span>01</span><p><strong>Albahaca fresca</strong><small>Aroma verde, recién cortada.</small></p><svg viewBox="0 0 56 34" aria-hidden="true"><path d="M3 4c18 2 25 9 39 24m-12-1 12 1-1-12"/></svg></li>
+        <li class="anatomia__nota anatomia__nota--mozzarella"><span>02</span><p><strong>Mozzarella</strong><small>Leche fresca, textura suave.</small></p><svg viewBox="0 0 56 34" aria-hidden="true"><path d="M53 4C35 2 28 10 14 27m12-1-12 1 1-12"/></svg></li>
+        <li class="anatomia__nota anatomia__nota--tomate"><span>03</span><p><strong>Salsa de tomate</strong><small>Tomate, sal y un toque de aceite.</small></p><svg viewBox="0 0 56 34" aria-hidden="true"><path d="M3 4c18 2 25 9 39 24m-12-1 12 1-1-12"/></svg></li>
+        <li class="anatomia__nota anatomia__nota--masa"><span>04</span><p><strong>Masa napolitana</strong><small>Fermentación lenta, borde ligero.</small></p><svg viewBox="0 0 56 34" aria-hidden="true"><path d="M53 4C35 2 28 10 14 27m12-1-12 1 1-12"/></svg></li>
+      </ol>
     </div>
   </div>
 </section>

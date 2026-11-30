@@ -176,18 +176,19 @@
     gsap.from(letras.chars, { yPercent: 110, rotation: (i) => (i % 2 ? 9 : -9), autoAlpha: 0, duration: 0.6, stagger: 0.055, ease: 'back.out(1.8)', scrollTrigger: unaVez('.anatomia', 'top 75%') });
     gsap.from('.anatomia__titulo .kicker, .anatomia__titulo .sub', { y: 16, autoAlpha: 0, duration: 0.8, stagger: 0.12, delay: 0.4, ease: 'expo.out', scrollTrigger: unaVez('.anatomia', 'top 75%') });
 
-    const izq = $$('.anatomia__col--izq .etiqueta');
-    const der = $$('.anatomia__col--der .etiqueta');
-    const orden = [izq[0], der[0], der[1], izq[1]]; // en el sentido del reloj
+    const capas = $$('.anatomia__capa img');
+    const flechas = trazos($$('.anatomia__flechas path'));
+    const notas = $$('.anatomia__nota');
+    const tl = gsap.timeline({ scrollTrigger: unaVez('.anatomia__escena', 'top 72%') });
+    tl.from(capas, { y: (i) => -26 - i * 4, scale: 0.88, autoAlpha: 0, duration: 0.9, stagger: 0.12, ease: 'back.out(1.25)' })
+      .from(notas, { y: 14, autoAlpha: 0, duration: 0.55, stagger: 0.12, ease: 'power2.out' }, '-=0.52')
+      .to(flechas, { strokeDashoffset: 0, duration: 0.5, stagger: 0.08, ease: 'power1.inOut' }, '-=0.65');
 
-    const tl = gsap.timeline({ scrollTrigger: unaVez('.anatomia__grid', 'top 72%') });
-    tl.from('.anatomia__pizza', { scale: 0.8, rotation: -20, autoAlpha: 0, duration: 1.2, ease: 'back.out(1.4)' });
-    orden.forEach((etiqueta, i) => {
-      const flechas = trazos($$('.flecha path', etiqueta));
-      const pos = i ? '-=0.2' : '-=0.5';
-      if (flechas.length) tl.to(flechas, { strokeDashoffset: 0, duration: 0.32, stagger: 0.22, ease: 'power1.inOut' }, pos);
-      tl.fromTo($('p', etiqueta), { clipPath: OCULTO }, { clipPath: ESCRITO, duration: 0.6, ease: 'power1.inOut' }, flechas.length ? '-=0.1' : pos);
-    });
+    // El movimiento queda contenido en las capas; no desplaza ni fija la sección.
+    capas.forEach((capa, i) => gsap.to(capa, {
+      y: i % 2 ? 5 : -5, duration: 2.4 + i * 0.22, ease: 'sine.inOut', yoyo: true, repeat: -1,
+      scrollTrigger: enPantalla('.anatomia__escena'), delay: i * 0.12,
+    }));
   }
 
   /* ---------------------------------------------------------
