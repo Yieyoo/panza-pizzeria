@@ -3,6 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Evita que el navegador restaure una posición antigua o salte al hash al recargar.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+    window.addEventListener('pageshow', () => {
+      const root = document.documentElement;
+      const scrollBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo(0, 0);
+      requestAnimationFrame(() => {
+        window.scrollTo(0, 0);
+        root.style.scrollBehavior = scrollBehavior;
+        window.ScrollTrigger?.refresh();
+      });
+    });
+  </script>
   <title>Panza Pizzería — Pizza napolitana y café de especialidad</title>
   <meta name="description" content="Pizza napolitana de fermentación lenta, café de especialidad y catering para eventos. @panza_pizzeria">
 
@@ -10,11 +26,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=DM+Serif+Display:ital@0;1&family=Homemade+Apple&family=Patrick+Hand&display=swap">
   <link rel="stylesheet" href="css/styles.css">
+  <script>
+    /* Estados iniciales de animación solo si hay JS y movimiento permitido. Si animaciones.js no arranca en 4 s, se muestra todo. */
+    (function (h) {
+      try {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        h.classList.add('js');
+        if (!sessionStorage.getItem('panza-intro')) { sessionStorage.setItem('panza-intro', '1'); h.classList.add('con-intro'); }
+      } catch (e) {}
+      setTimeout(function () { if (!h.classList.contains('motion-ready')) h.classList.remove('js', 'con-intro'); }, 4000);
+    })(document.documentElement);
+  </script>
 </head>
 <body>
 
-<!-- Filtro sutil para conservar el acabado dibujado a mano -->
-<svg class="filtros-svg" aria-hidden="true" focusable="false"><filter id="line-boil"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="1"/><feDisplacementMap in="SourceGraphic" scale="1.2"/></filter></svg>
+<!-- Filtro "line boil": temblor de línea dibujado a mano (lo activa js/animaciones.js) -->
+<svg class="filtros-svg" aria-hidden="true" focusable="false"><filter id="line-boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="1" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div class="intro" aria-hidden="true"><span class="intro__mascota"><img src="img/ilustraciones/mascot.png" alt=""></span><span class="intro__texto">Panza</span></div>
 
 <!-- ================= HEADER ================= -->
@@ -69,6 +96,7 @@
 
     <div class="hero__visual">
       <div class="plato">
+        <svg class="plato__aro" aria-hidden="true" focusable="false"><circle cx="50%" cy="50%" r="49.7%"/></svg>
         <div class="plato__pizza-rotacion"><img class="plato__pizza" src="img/ilustraciones/napoli.png" alt="Pizza napolitana Margherita recién horneada"></div>
         <img class="plato__mascota" src="img/ilustraciones/mascot.png" alt="">
         <div class="plato__nota">
@@ -136,21 +164,30 @@
       <p class="mano" style="font-size: 24px; max-width: 380px;">Sin prisa, a mano y con fuego de verdad.</p>
     </div>
 
-    <div class="pasos proceso-stage">
-      <div class="proceso-stage__info" aria-live="polite">
-        <span class="proceso-stage__numero">01</span>
-        <p class="proceso-stage__texto">Masa de fermentación lenta</p>
-        <div class="proceso-stage__progreso" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      </div>
-      <div class="proceso-stage__fotos">
-        <figure class="paso"><img class="foto" src="img/fotos/masas.jpg" alt="Discos de masa listos sobre la mesa de trabajo"><figcaption><span class="paso__num">1.</span><span class="paso__txt">Masa de fermentación lenta</span></figcaption></figure>
-        <figure class="paso"><img class="foto" src="img/fotos/masa-al-aire.jpg" alt="Pizzero estirando la masa en el aire" loading="lazy"><figcaption><span class="paso__num">2.</span><span class="paso__txt">Se estira a mano</span></figcaption></figure>
-        <figure class="paso"><img class="foto" src="img/fotos/salsa-sobre-masa.jpg" alt="Salsa de tomate sobre la masa" loading="lazy"><figcaption><span class="paso__num">3.</span><span class="paso__txt">Tomate simple y fresco</span></figcaption></figure>
-        <figure class="paso"><img class="foto" src="img/fotos/pizza-entrando-al-horno.jpg" alt="Pizza entrando al horno encendido" loading="lazy"><figcaption><span class="paso__num">4.</span><span class="paso__txt">Directo al fuego</span></figcaption></figure>
-        <figure class="paso paso--final"><img class="foto" src="img/fotos/pizza-en-horno.jpg" alt="Pizza horneándose dentro del horno con flamas" loading="lazy"><figcaption>fuego, masa y paciencia</figcaption></figure>
-      </div>
+    <div class="pasos carrusel">
+      <figure class="paso">
+        <img class="foto" src="img/fotos/masas.jpg" alt="Discos de masa listos sobre la mesa de trabajo" loading="lazy">
+        <figcaption><span class="paso__num">1.</span><span class="paso__txt">Masa de fermentación lenta</span></figcaption>
+      </figure>
+      <figure class="paso">
+        <img class="foto" src="img/fotos/masa-al-aire.jpg" alt="Pizzero estirando la masa en el aire" loading="lazy">
+        <figcaption><span class="paso__num">2.</span><span class="paso__txt">Se estira a mano</span></figcaption>
+      </figure>
+      <figure class="paso">
+        <img class="foto" src="img/fotos/salsa-sobre-masa.jpg" alt="Salsa de tomate sobre la masa" loading="lazy">
+        <figcaption><span class="paso__num">3.</span><span class="paso__txt">Tomate simple y fresco</span></figcaption>
+      </figure>
+      <figure class="paso">
+        <img class="foto" src="img/fotos/pizza-entrando-al-horno.jpg" alt="Pizza entrando al horno encendido" loading="lazy">
+        <figcaption><span class="paso__num">4.</span><span class="paso__txt">Directo al fuego</span></figcaption>
+      </figure>
     </div>
     <p class="desliza">desliza →</p>
+
+    <figure class="foto-ancha">
+      <img class="foto" src="img/fotos/pizza-en-horno.jpg" alt="Pizza horneándose dentro del horno con flamas" loading="lazy">
+      <figcaption>fuego, masa y paciencia</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -179,7 +216,7 @@
           <img src="img/ilustraciones/pizza.png" alt="" style="width: 120px;">
         </div>
         <figure class="menu-foto">
-          <img class="foto" src="img/fotos/margherita.jpg" alt="Pizza Margherita de cerca" loading="lazy">
+          <div class="menu-foto__marco"><img class="foto" src="img/fotos/margherita.jpg" alt="Pizza Margherita de cerca" loading="lazy"></div>
           <figcaption>la Margherita ↓</figcaption>
         </figure>
         <div class="platillo">
@@ -204,7 +241,7 @@
       <div class="menu-col" id="panel-cafe" role="tabpanel" aria-labelledby="tab-cafe">
         <div class="menu-col__head">
           <h3>CAFÉ &amp; PAN</h3>
-          <img src="img/ilustraciones/cup.png" alt="" style="width: 76px;">
+          <span class="taza"><img src="img/ilustraciones/cup.png" alt="" style="width: 76px;"></span>
         </div>
         <div class="platillo">
           <div class="platillo__fila"><p class="platillo__nombre">Flat white</p><span class="platillo__puntos"></span><p class="platillo__precio">$[PRECIO]</p></div>
@@ -434,8 +471,9 @@
 </div>
 
 <script src="js/main.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
 <script src="js/animaciones.js" defer></script>
 </body>
 </html>
