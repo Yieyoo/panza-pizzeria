@@ -36,7 +36,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: var(--rojo-texto); }
 a:hover { color: var(--tinta); }
 p, h1, h2, h3, figure, ol { margin: 0; }
