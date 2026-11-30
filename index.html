@@ -13,6 +13,10 @@
 </head>
 <body>
 
+<!-- Filtro sutil para conservar el acabado dibujado a mano -->
+<svg class="filtros-svg" aria-hidden="true" focusable="false"><filter id="line-boil"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="1"/><feDisplacementMap in="SourceGraphic" scale="1.2"/></filter></svg>
+<div class="intro" aria-hidden="true"><span class="intro__mascota"><img src="img/ilustraciones/mascot.png" alt=""></span><span class="intro__texto">Panza</span></div>
+
 <!-- ================= HEADER ================= -->
 <header class="header" id="header">
   <div class="header__inner">
@@ -65,7 +69,7 @@
 
     <div class="hero__visual">
       <div class="plato">
-        <img class="plato__pizza" src="img/ilustraciones/napoli.png" alt="Pizza napolitana Margherita recién horneada">
+        <div class="plato__pizza-rotacion"><img class="plato__pizza" src="img/ilustraciones/napoli.png" alt="Pizza napolitana Margherita recién horneada"></div>
         <img class="plato__mascota" src="img/ilustraciones/mascot.png" alt="">
         <div class="plato__nota">
           <p>Recién salida<br>del horno</p>
@@ -132,30 +136,21 @@
       <p class="mano" style="font-size: 24px; max-width: 380px;">Sin prisa, a mano y con fuego de verdad.</p>
     </div>
 
-    <div class="pasos carrusel">
-      <figure class="paso">
-        <img class="foto" src="img/fotos/masas.jpg" alt="Discos de masa listos sobre la mesa de trabajo" loading="lazy">
-        <figcaption><span class="paso__num">1.</span><span class="paso__txt">Masa de fermentación lenta</span></figcaption>
-      </figure>
-      <figure class="paso">
-        <img class="foto" src="img/fotos/masa-al-aire.jpg" alt="Pizzero estirando la masa en el aire" loading="lazy">
-        <figcaption><span class="paso__num">2.</span><span class="paso__txt">Se estira a mano</span></figcaption>
-      </figure>
-      <figure class="paso">
-        <img class="foto" src="img/fotos/salsa-sobre-masa.jpg" alt="Salsa de tomate sobre la masa" loading="lazy">
-        <figcaption><span class="paso__num">3.</span><span class="paso__txt">Tomate simple y fresco</span></figcaption>
-      </figure>
-      <figure class="paso">
-        <img class="foto" src="img/fotos/pizza-entrando-al-horno.jpg" alt="Pizza entrando al horno encendido" loading="lazy">
-        <figcaption><span class="paso__num">4.</span><span class="paso__txt">Directo al fuego</span></figcaption>
-      </figure>
+    <div class="pasos proceso-stage">
+      <div class="proceso-stage__info" aria-live="polite">
+        <span class="proceso-stage__numero">01</span>
+        <p class="proceso-stage__texto">Masa de fermentación lenta</p>
+        <div class="proceso-stage__progreso" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="proceso-stage__fotos">
+        <figure class="paso"><img class="foto" src="img/fotos/masas.jpg" alt="Discos de masa listos sobre la mesa de trabajo"><figcaption><span class="paso__num">1.</span><span class="paso__txt">Masa de fermentación lenta</span></figcaption></figure>
+        <figure class="paso"><img class="foto" src="img/fotos/masa-al-aire.jpg" alt="Pizzero estirando la masa en el aire" loading="lazy"><figcaption><span class="paso__num">2.</span><span class="paso__txt">Se estira a mano</span></figcaption></figure>
+        <figure class="paso"><img class="foto" src="img/fotos/salsa-sobre-masa.jpg" alt="Salsa de tomate sobre la masa" loading="lazy"><figcaption><span class="paso__num">3.</span><span class="paso__txt">Tomate simple y fresco</span></figcaption></figure>
+        <figure class="paso"><img class="foto" src="img/fotos/pizza-entrando-al-horno.jpg" alt="Pizza entrando al horno encendido" loading="lazy"><figcaption><span class="paso__num">4.</span><span class="paso__txt">Directo al fuego</span></figcaption></figure>
+        <figure class="paso paso--final"><img class="foto" src="img/fotos/pizza-en-horno.jpg" alt="Pizza horneándose dentro del horno con flamas" loading="lazy"><figcaption>fuego, masa y paciencia</figcaption></figure>
+      </div>
     </div>
     <p class="desliza">desliza →</p>
-
-    <figure class="foto-ancha">
-      <img class="foto" src="img/fotos/pizza-en-horno.jpg" alt="Pizza horneándose dentro del horno con flamas" loading="lazy">
-      <figcaption>fuego, masa y paciencia</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -336,6 +331,7 @@
         <p class="mano" style="font-size: 24px;">Pide tu pizza →</p>
       </a>
     </div>
+    <div class="facts-indicador" aria-hidden="true"></div>
     <p class="desliza">desliza →</p>
   </div>
 </section>
@@ -438,5 +434,8 @@
 </div>
 
 <script src="js/main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="js/animaciones.js" defer></script>
 </body>
 </html>
