@@ -102,13 +102,6 @@ p, h1, h2, h3, figure, ol { margin: 0; }
 .plato__nota { position: absolute; right: -4%; top: -6%; display: flex; flex-direction: column; align-items: flex-end; }
 .plato__nota p { font-family: var(--f-mano); font-size: 22px; line-height: 1.1; text-align: right; transform: rotate(4deg); }
 
-/* ---------- Banda roja ---------- */
-.banda { background: var(--rojo); color: var(--crema); border-top: var(--linea); border-bottom: var(--linea); overflow: hidden; }
-.banda__track { display: flex; width: max-content; animation: banda 28s linear infinite; }
-.banda__track p { padding: 16px 0; white-space: pre; font-stretch: 75%; font-weight: 900; font-size: 28px; letter-spacing: 0.04em; }
-@keyframes banda { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .banda__track { animation: none; } }
-
 /* ---------- Anatomía ---------- */
 .anatomia { display: flex; flex-direction: column; align-items: center; gap: 48px; }
 .anatomia__titulo { text-align: center; display: flex; flex-direction: column; gap: 6px; }
@@ -268,8 +261,6 @@ body::after {
 .plato__aro circle { fill: none; stroke: var(--tinta); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; transform: rotate(-90deg); }
 .plato__mascota { transform-origin: 50% 100%; }
 
-/* Banda: GSAP toma el control del loop */
-.motion-ready .banda__track { animation: none; will-change: transform; }
 
 /* Proceso: scrollytelling (la clase la pone el JS; sin JS queda el carrusel original) */
 .proceso-activo { overflow: hidden; height: calc(100svh - var(--pin-top, 70px) - var(--pin-bottom, 0px)); }
@@ -383,7 +374,6 @@ body::after {
   .plato__nota p { font-size: 19px; background: var(--crema); padding: 2px 4px; }
   .plato__nota svg { display: none; }
 
-  .banda__track p { font-size: 22px; padding: 12px 0; }
 
   /* Anatomía: etiquetas en las esquinas con flechas hacia la pizza */
   .anatomia { gap: 24px; }
@@ -487,21 +477,25 @@ body::after {
 
   /* Visita: foto arriba; datos hasta abajo junto al cafecito */
   .visita {
-    display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 18px; row-gap: 28px; padding-bottom: 32px;
+    display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 16px; row-gap: 22px; padding-bottom: 28px;
     grid-template-areas: "top top" "marca datos" "legal legal";
   }
   .visita__top { grid-area: top; }
-  .visita__foto { margin: 0 8px 24px; }
-  .visita__foto .foto { aspect-ratio: 1 / 1; }
-  .visita__foto img:last-child { left: -14px; bottom: -30px; width: 130px; }
+  .visita__top { gap: 20px; }
+  .visita__foto { margin: 0 8px; }
+  .visita__foto .foto { aspect-ratio: 4 / 3; }
+  /* El dibujo de pizza va arriba de la foto, junto a "PANZA": ya no tapa la pizza real */
+  .visita__foto img:last-child { left: auto; right: 6px; top: -66px; bottom: auto; width: 80px; }
   .footer { display: contents; }
   .footer__marca { grid-area: marca; flex-direction: column; align-items: center; align-self: center; gap: 8px; }
-  .footer__marca img { width: 96px; }
+  .footer__marca img { width: 84px; }
+  .footer__marca p { font-size: 28px !important; }
   .datos { grid-area: datos; grid-template-columns: 1fr; gap: 0; padding: 0; border-bottom: 0; }
-  .dato { padding: 12px 0; gap: 2px; border-bottom: var(--linea-punteada); }
+  /* Datos compactos */
+  .dato { padding: 7px 0; gap: 1px; border-bottom: var(--linea-punteada); }
   .dato:last-child { border-bottom: 0; }
-  .dato .kicker { font-size: 11px; }
-  .dato__valor { font-size: 17px; }
-  .dato a:not(.dato__valor) { font-size: 14px; padding: 2px 0; }
+  .dato .kicker { font-size: 9.5px; letter-spacing: 0.16em; }
+  .dato__valor { font-size: 14.5px; line-height: 1.25; }
+  .dato a:not(.dato__valor) { font-size: 12.5px; padding: 1px 0; }
   .footer small { grid-area: legal; text-align: center; font-size: 13px; }
 }

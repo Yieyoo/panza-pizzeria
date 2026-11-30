@@ -169,38 +169,6 @@
   }
 
   /* ---------------------------------------------------------
-     3. Banda roja: velocidad y dirección según el scroll
-     --------------------------------------------------------- */
-  function initBanda(c, limpiar) {
-    const loop = gsap.to('.banda__track', { xPercent: -50, duration: c.movil ? 32 : 28, ease: 'none', repeat: -1, paused: true });
-    loop.totalTime(loop.duration() * 100); // margen para poder ir en reversa
-    let direccion = 1;
-    let impulso = 0;
-    let actual = 1;
-    const velocidad = ScrollTrigger.create({
-      start: 0, end: 'max',
-      onUpdate: (self) => {
-        direccion = self.direction;
-        impulso = Math.max(impulso, gsap.utils.clamp(0, 5, Math.abs(self.getVelocity()) / 350));
-      },
-    });
-    const tick = () => {
-      impulso *= 0.93;
-      actual += (direccion * (1 + impulso) - actual) * 0.08;
-      loop.timeScale(actual);
-    };
-    const visibilidad = ScrollTrigger.create({
-      trigger: '.banda', start: 'top bottom', end: 'bottom top',
-      onToggle: (self) => {
-        if (self.isActive) { loop.resume(); gsap.ticker.add(tick); }
-        else { loop.pause(); gsap.ticker.remove(tick); }
-      },
-    });
-    if (visibilidad.isActive) { loop.resume(); gsap.ticker.add(tick); }
-    limpiar(() => { gsap.ticker.remove(tick); visibilidad.kill(); velocidad.kill(); loop.kill(); });
-  }
-
-  /* ---------------------------------------------------------
      4. Anatomía
      --------------------------------------------------------- */
   function initAnatomia(c) {
@@ -554,7 +522,7 @@
      Movimiento reducido: sin pins ni loops, solo un fade
      --------------------------------------------------------- */
   function initReducido() {
-    $$('main > section, main > .banda').forEach((el) => {
+    $$('main > section').forEach((el) => {
       gsap.from(el, { autoAlpha: 0, duration: 0.6, ease: 'none', scrollTrigger: unaVez(el, 'top 92%') });
     });
   }
@@ -586,7 +554,6 @@
         const retraso = Math.max(0, retrasoIntro - (performance.now() - arranque) / 1000);
         initHeader(c, retraso, limpiar);
         initHero(c, retraso, limpiar);
-        initBanda(c, limpiar);
         initAnatomia(c);
         // En celular el proceso es un carrusel deslizable: el pin alargaba demasiado el scroll.
         if (c.desktop) initProceso(c, limpiar);
