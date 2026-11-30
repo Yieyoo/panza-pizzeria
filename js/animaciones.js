@@ -183,7 +183,7 @@
     const mozzarella = $('.anatomia__capa--mozzarella img', escena);
     const albahaca = $('.anatomia__capa--albahaca img', escena);
     const pizzaFinal = $('.anatomia__pizza-final', escena);
-    const notas = $$('.anatomia__nota', escena);
+    const leyenda = $('.anatomia__leyenda', escena);
     const flechas = trazos($$('.anatomia__flechas path', escena));
 
     // Cada capa sube hasta la posición de la masa. La distancia se calcula desde
@@ -212,7 +212,7 @@
     tl.to(tomate, { y: subirSobreLaMasa(tomate, 24), duration: 0.27 }, 0.08)
       .to(mozzarella, { y: subirSobreLaMasa(mozzarella, 58), duration: 0.27 }, 0.29)
       .to(albahaca, { y: subirSobreLaMasa(albahaca, 94), duration: 0.27 }, 0.50)
-      .to([...notas, ...flechas], { autoAlpha: 0, duration: 0.22 }, 0.53)
+      .to([leyenda, ...flechas], { autoAlpha: 0, duration: 0.22 }, 0.53)
       .fromTo(pizzaFinal, { autoAlpha: 0, scale: 0.88 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: 'power2.out' }, 0.76)
       .to($$('.anatomia__capa img', escena), { autoAlpha: 0, duration: 0.12 }, 0.87);
   }
