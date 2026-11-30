@@ -176,19 +176,45 @@
     gsap.from(letras.chars, { yPercent: 110, rotation: (i) => (i % 2 ? 9 : -9), autoAlpha: 0, duration: 0.6, stagger: 0.055, ease: 'back.out(1.8)', scrollTrigger: unaVez('.anatomia', 'top 75%') });
     gsap.from('.anatomia__titulo .kicker, .anatomia__titulo .sub', { y: 16, autoAlpha: 0, duration: 0.8, stagger: 0.12, delay: 0.4, ease: 'expo.out', scrollTrigger: unaVez('.anatomia', 'top 75%') });
 
-    const capas = $$('.anatomia__capa img');
-    const flechas = trazos($$('.anatomia__flechas path'));
-    const notas = $$('.anatomia__nota');
-    const tl = gsap.timeline({ scrollTrigger: unaVez('.anatomia__escena', 'top 72%') });
-    tl.from(capas, { y: (i) => -26 - i * 4, scale: 0.88, autoAlpha: 0, duration: 0.9, stagger: 0.12, ease: 'back.out(1.25)' })
-      .from(notas, { y: 14, autoAlpha: 0, duration: 0.55, stagger: 0.12, ease: 'power2.out' }, '-=0.52')
-      .to(flechas, { strokeDashoffset: 0, duration: 0.5, stagger: 0.08, ease: 'power1.inOut' }, '-=0.65');
+    const escena = $('.anatomia__escena');
+    const grupoCapas = $('.anatomia__capas', escena);
+    const masa = $('.anatomia__capa--masa', escena);
+    const tomate = $('.anatomia__capa--tomate img', escena);
+    const mozzarella = $('.anatomia__capa--mozzarella img', escena);
+    const albahaca = $('.anatomia__capa--albahaca img', escena);
+    const pizzaFinal = $('.anatomia__pizza-final', escena);
+    const notas = $$('.anatomia__nota', escena);
+    const flechas = trazos($$('.anatomia__flechas path', escena));
 
-    // El movimiento queda contenido en las capas; no desplaza ni fija la sección.
-    capas.forEach((capa, i) => gsap.to(capa, {
-      y: i % 2 ? 5 : -5, duration: 2.4 + i * 0.22, ease: 'sine.inOut', yoyo: true, repeat: -1,
-      scrollTrigger: enPantalla('.anatomia__escena'), delay: i * 0.12,
-    }));
+    // Cada capa sube hasta la posición de la masa. La distancia se calcula desde
+    // la geometría actual para conservar la composición al cambiar de pantalla.
+    const subirSobreLaMasa = (capa, altura) => () => {
+      const escala = grupoCapas.clientHeight / 590;
+      const centroBase = masa.offsetTop + masa.offsetHeight / 2;
+      const centroCapa = capa.parentElement.offsetTop + capa.parentElement.offsetHeight / 2;
+      return centroBase - altura * escala - centroCapa;
+    };
+
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: escena,
+        start: () => `top ${c.movil ? 66 : 80}px`,
+        end: () => `+=${Math.round(innerHeight * (c.movil ? 1.2 : 1.5))}`,
+        pin: escena,
+        pinSpacing: 'margin',
+        scrub: 0.45,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+      },
+    });
+
+    tl.to(tomate, { y: subirSobreLaMasa(tomate, 24), duration: 0.27 }, 0.08)
+      .to(mozzarella, { y: subirSobreLaMasa(mozzarella, 58), duration: 0.27 }, 0.29)
+      .to(albahaca, { y: subirSobreLaMasa(albahaca, 94), duration: 0.27 }, 0.50)
+      .to([...notas, ...flechas], { autoAlpha: 0, duration: 0.22 }, 0.53)
+      .fromTo(pizzaFinal, { autoAlpha: 0, scale: 0.88 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: 'power2.out' }, 0.76)
+      .to($$('.anatomia__capa img', escena), { autoAlpha: 0, duration: 0.12 }, 0.87);
   }
 
   /* ---------------------------------------------------------
@@ -411,6 +437,8 @@
     $$('main > section').forEach((el) => {
       gsap.from(el, { autoAlpha: 0, duration: 0.6, ease: 'none', scrollTrigger: unaVez(el, 'top 92%') });
     });
+    gsap.set('.anatomia__capas, .anatomia__leyenda, .anatomia__flechas', { autoAlpha: 0 });
+    gsap.set('.anatomia__pizza-final', { autoAlpha: 1, scale: 1 });
   }
 
   /* ---------------------------------------------------------

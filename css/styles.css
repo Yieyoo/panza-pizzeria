@@ -108,13 +108,14 @@ p, h1, h2, h3, figure, ol { margin: 0; }
 .anatomia__titulo h2 { font-size: clamp(56px, 8vw, 104px); }
 .anatomia__titulo .sub { font-size: clamp(22px, 3.4vw, 42px); line-height: 1; }
 .anatomia__escena { position: relative; width: min(100%, 1080px); height: 590px; isolation: isolate; }
-.anatomia__capas { position: absolute; inset: 0; }
+.anatomia__capas { position: absolute; inset: 0; z-index: 2; }
 .anatomia__capa { position: absolute; left: 50%; display: grid; place-items: center; margin: 0; transform: translateX(-50%); }
 .anatomia__capa img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 12px rgba(48, 31, 21, .16)); }
-.anatomia__capa--albahaca { top: 0; width: 31%; height: 150px; z-index: 4; transform: translateX(-50%) scaleX(1.15); }
-.anatomia__capa--mozzarella { top: 120px; width: 43%; height: 145px; z-index: 3; transform: translateX(-50%) scaleX(1.5); }
-.anatomia__capa--tomate { top: 245px; width: 43%; height: 150px; z-index: 2; transform: translateX(-50%) scaleX(1.8); }
-.anatomia__capa--masa { top: 375px; width: 57%; height: 205px; z-index: 1; transform: translateX(-50%) scaleX(1.8); }
+.anatomia__capa--albahaca { top: 0; width: 31%; height: 105px; z-index: 4; transform: translateX(-50%) scaleX(1.15); }
+.anatomia__capa--mozzarella { top: 145px; width: 43%; height: 100px; z-index: 3; transform: translateX(-50%) scaleX(1.5); }
+.anatomia__capa--tomate { top: 285px; width: 43%; height: 100px; z-index: 2; transform: translateX(-50%) scaleX(2.3); }
+.anatomia__capa--masa { top: 425px; width: 57%; height: 155px; z-index: 1; transform: translateX(-50%) scaleX(1.8); }
+.anatomia__pizza-final { position: absolute; left: 50%; top: 76%; z-index: 3; width: 56%; height: 64%; object-fit: contain; transform: translate(-50%, -50%) scale(.88); opacity: 0; visibility: hidden; filter: drop-shadow(0 22px 17px rgba(48, 31, 21, .23)); pointer-events: none; }
 .anatomia__flechas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; overflow: visible; }
 .anatomia__flechas path { stroke: var(--rojo-texto); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .anatomia__leyenda { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; z-index: 6; }
@@ -350,18 +351,21 @@ body::after {
   .anatomia { gap: 24px; }
   .anatomia__titulo h2 { font-size: clamp(46px, 13vw, 60px); }
   .anatomia__titulo .sub { font-size: clamp(18px, 5vw, 22px); }
-  .anatomia__escena { height: auto; display: flex; flex-direction: column; gap: 20px; }
-  .anatomia__capas { position: relative; inset: auto; height: 390px; width: 100%; }
-  .anatomia__capa--albahaca { top: 0; width: 44%; height: 100px; transform: translateX(-50%) scaleX(1.1); }
-  .anatomia__capa--mozzarella { top: 78px; width: 62%; height: 100px; transform: translateX(-50%) scaleX(1.25); }
-  .anatomia__capa--tomate { top: 165px; width: 62%; height: 105px; transform: translateX(-50%) scaleX(1.55); }
-  .anatomia__capa--masa { top: 250px; width: 86%; height: 136px; transform: translateX(-50%) scaleX(1.28); }
+  .anatomia__escena { height: min(76vh, calc(100vh - 86px)); height: min(76svh, calc(100svh - 86px)); min-height: 440px; max-height: 680px; }
+  .anatomia__capas { inset: 0 0 33%; }
+  .anatomia__capa--albahaca { top: 0; width: 44%; height: 18%; transform: translateX(-50%) scaleX(1.1); }
+  .anatomia__capa--mozzarella { top: 24%; width: 62%; height: 18%; transform: translateX(-50%) scaleX(1.25); }
+  .anatomia__capa--tomate { top: 49%; width: 62%; height: 18%; transform: translateX(-50%) scaleX(1.55); }
+  .anatomia__capa--masa { top: 74%; width: 86%; height: 25%; transform: translateX(-50%) scaleX(1.28); }
+  .anatomia__pizza-final { top: 56%; width: 92%; height: 64%; }
   .anatomia__flechas { display: none; }
-  .anatomia__leyenda { position: relative; inset: auto; display: grid; grid-template-columns: 1fr; }
-  .anatomia__nota { position: relative; inset: auto; width: 100%; min-height: 70px; align-items: center; gap: 12px; border-top: var(--linea-punteada); padding: 10px 2px; }
-  .anatomia__nota strong { font-size: 23px; }
-  .anatomia__nota small { font-size: 12px; }
-  .anatomia__nota > svg { display: block; width: 46px; height: 30px; margin-left: auto; fill: none; stroke: var(--rojo-texto); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .anatomia__leyenda { inset: auto 0 0; height: 33%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+  .anatomia__nota { position: relative; inset: auto; width: 100%; min-height: 0; align-items: center; gap: 6px; border-top: var(--linea-punteada); padding: 6px 0; }
+  .anatomia__nota > span { font-size: 9px; padding: 0; }
+  .anatomia__nota p { min-width: 0; }
+  .anatomia__nota strong { font-size: clamp(15px, 4.2vw, 20px); line-height: 1.05; }
+  .anatomia__nota small { font-size: 10px; line-height: 1.2; }
+  .anatomia__nota > svg { display: block; flex: 0 0 26px; width: 26px; height: 24px; margin-left: auto; fill: none; stroke: var(--rojo-texto); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
   .encabezado { margin-bottom: 24px; }
   .titulo-serif { font-size: 46px; }
@@ -454,4 +458,8 @@ body::after {
   .dato__valor { font-size: 14.5px; line-height: 1.25; }
   .dato a:not(.dato__valor) { font-size: 12.5px; padding: 1px 0; }
   .footer small { grid-area: legal; text-align: center; font-size: 13px; }
+}
+
+@media (max-width: 360px) {
+  .anatomia__nota small { display: none; }
 }
