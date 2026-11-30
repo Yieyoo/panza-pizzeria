@@ -24,7 +24,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; background: var(--crema); }
 
 body {
   margin: 0;
@@ -395,6 +395,10 @@ body::after {
   :root { --pad-x: 20px; --pad-y: 56px; }
 
   /* Header con menú hamburguesa */
+  /* Header quieto: sin transform, y una "tapa" crema arriba por si Safari rebota */
+  :root { --header-encoge: 0px; }
+  .header { transition: none; }
+  .header::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 120px; background: var(--crema); }
   .header__inner { padding: 10px 16px 10px 20px; flex-wrap: wrap; }
   .logo { flex-direction: column; gap: 0; }
   .logo__nombre { font-size: 30px; }
@@ -478,7 +482,7 @@ body::after {
   /* Café */
   .cafe-intro { gap: 24px; margin-bottom: 32px; }
   .cafe-intro__img { order: -1; }
-  .cafe-intro__img img { width: 78%; }
+  .cafe-intro__img img { width: 56%; }
   .lista-mano { grid-template-columns: 1fr; gap: 0; }
   .lista-mano p { padding: 8px 0; font-size: 22px; }
   .tarjeta { flex-direction: row; align-items: center; gap: 16px; padding: 20px; }
@@ -494,15 +498,10 @@ body::after {
   .senales li span:first-child { font-size: 24px; min-width: 26px; }
   .senales li span:last-child { font-size: 22px; }
   .senales__img { min-height: 0; }
-  /* Proceso fijo en celular: versión vertical más corta */
-  .proceso-activo > .contenedor { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 16px; padding-top: 18px; padding-bottom: 16px; }
-  .proceso-activo .encabezado { gap: 6px; }
-  .proceso-activo .encabezado .mano { display: none; }
-  .proceso-stage__info { justify-content: flex-start; gap: 12px; }
-  .proceso-stage__reel { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 16px; }
-  .proceso-stage__numero { grid-row: span 2; font-size: 72px; }
-  .proceso-stage__texto { font-size: 22px; }
-  .proceso-stage__progreso { width: 100%; margin-top: 8px; }
+  /* Proceso en celular: carrusel con fotos horizontales (más corto que el pin) */
+  .pasos.carrusel > .paso { flex-basis: 84%; }
+  .paso .foto { aspect-ratio: 4 / 3; }
+  .foto-ancha { margin-top: 24px; }
 
   /* Pestañas: el fondo rojo se desliza */
   .motion-ready .tabs { position: relative; }
@@ -512,11 +511,13 @@ body::after {
   .motion-ready .tab[aria-selected="true"] { background: transparent; }
 
   .collage { gap: 10px; }
-  .collage .foto:nth-child(even) { margin-top: 28px; }
+  .collage .foto { aspect-ratio: 4 / 5; }
+  .collage .foto:nth-child(even) { margin-top: 20px; }
   .eventos { gap: 24px; }
 
   .visita { gap: 32px; padding-bottom: 120px; }
   .visita__foto { margin: 0 8px 24px; }
+  .visita__foto .foto { aspect-ratio: 1 / 1; }
   .visita__foto img:last-child { left: -14px; bottom: -30px; width: 130px; }
   .datos { grid-template-columns: 1fr; gap: 0; padding: 0; }
   .dato { padding: 18px 0; border-bottom: var(--linea-punteada); }

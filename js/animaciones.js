@@ -110,6 +110,9 @@
     gsap.set(logo, { visibility: 'visible' });
     gsap.from(letras.chars, { yPercent: 90, rotation: (i) => (i % 2 ? 10 : -10), autoAlpha: 0, duration: 0.7, stagger: 0.06, delay: retraso + 0.05, ease: 'back.out(2)' });
     // Se compacta al bajar (comparando la posición, para que no se "descompacte" al llegar al final).
+    // En celular el header se queda quieto: moverlo con transform mientras Safari
+    // esconde/muestra su barra lo hace parpadear y deja ver la página por arriba.
+    if (!c.desktop) return;
     const header = $('.header');
     const compactar = (self) => header.classList.toggle('compacto', self.scroll() > 24);
     ScrollTrigger.create({ start: 0, end: 'max', onUpdate: compactar, onRefresh: compactar });
@@ -238,6 +241,14 @@
       if (flechas.length) tl.to(flechas, { strokeDashoffset: 0, duration: 0.32, stagger: 0.22, ease: 'power1.inOut' }, pos);
       tl.fromTo($('p', etiqueta), { clipPath: OCULTO }, { clipPath: ESCRITO, duration: 0.6, ease: 'power1.inOut' }, flechas.length ? '-=0.1' : pos);
     });
+  }
+
+  /* ---------------------------------------------------------
+     5b. Proceso en celular: las fotos del carrusel entran en cascada
+     --------------------------------------------------------- */
+  function initProcesoMovil() {
+    gsap.from('#proceso .paso', { x: 60, autoAlpha: 0, duration: 0.7, stagger: 0.08, ease: 'expo.out', scrollTrigger: unaVez('#proceso .pasos', 'top 85%') });
+    gsap.from('#proceso .foto-ancha', { y: 30, autoAlpha: 0, duration: 0.8, ease: 'expo.out', scrollTrigger: unaVez('#proceso .foto-ancha', 'top 88%') });
   }
 
   /* ---------------------------------------------------------
@@ -637,7 +648,9 @@
         initHero(c, retraso, limpiar);
         initBanda(c, limpiar);
         initAnatomia(c);
-        initProceso(c, limpiar);
+        // En celular el proceso es un carrusel deslizable: el pin alargaba demasiado el scroll.
+        if (c.desktop) initProceso(c, limpiar);
+        else initProcesoMovil();
         initMenu(c, limpiar);
         initCafe(c);
         initFacts(c, limpiar);
