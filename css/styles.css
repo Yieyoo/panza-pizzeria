@@ -312,11 +312,27 @@ p, h1, h2, h3, figure, ol { margin: 0; }
 .visita__foto { perspective: 800px; }
 .grain { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .04; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"); }
 .cursor-pan { display: none; }
+.reveal-line { display: block; overflow: hidden; }
+.reveal-line__inner { display: block; will-change: transform; }
+.anatomia__titulo h2 .letra { display: inline-block; will-change: transform; }
+.plato__nota { transform: rotate(2deg); }
+.necesidades__fila img { transform-origin: 50% 85%; }
+.facts-head { position: relative; }
+.facts-head img { transform-origin: 50% 100%; }
+.facts-indicador { min-height: 8px; }
+.paso--final .foto { object-position: center 60%; }
+.paso--final figcaption { white-space: nowrap; }
+.collage .foto { transform-origin: 50% 70%; }
+.visita__foto img:last-child { transform-origin: 55% 80%; }
+.footer__marca img { transform-origin: 50% 100%; }
+.platillo:focus-within .platillo__nombre { color: var(--rojo-texto); }
+.necesidades > p.script, .necesidades__fila { transform-origin: left center; }
+.banda__track { will-change: transform; }
 @media (hover: hover) and (pointer: fine) {
   .cursor-pan { display: block; position: fixed; z-index: 70; left: 0; top: 0; width: 22px; height: 22px; border: 1px solid var(--tinta); border-radius: 50%; pointer-events: none; opacity: 0; transform: translate(-50%,-50%); transition: width .2s, height .2s, opacity .2s; }
   .cursor-pan.visible { opacity: 1; }
   .cursor-pan.grande { width: 42px; height: 42px; }
-  .cursor-pan.pizza { width: 28px; height: 28px; border: 1.5px solid var(--tinta); border-radius: 50%; background: conic-gradient(from 18deg, transparent 0 10deg, var(--rojo) 11deg 120deg, transparent 121deg); }
+  .cursor-pan.pizza { width: 30px; height: 30px; border: 1px solid var(--tinta); border-radius: 0; clip-path: polygon(50% 100%, 4% 9%, 96% 9%); background: radial-gradient(circle at 40% 39%, var(--tinta) 0 1.4px, transparent 1.8px), radial-gradient(circle at 64% 48%, var(--tinta) 0 1.4px, transparent 1.8px), radial-gradient(circle at 51% 70%, var(--tinta) 0 1.4px, transparent 1.8px), var(--rojo); }
 }
 .fact--cta { animation: cta-pulso 4.8s ease-in-out infinite; }
 @keyframes cta-pulso { 0%, 90%, 100% { transform: scale(1); } 94% { transform: scale(1.015); } }
@@ -406,6 +422,8 @@ p, h1, h2, h3, figure, ol { margin: 0; }
   .facts-indicador { display: flex; justify-content: center; gap: 7px; margin: 16px 0 4px; }
   .facts-indicador i { width: 6px; height: 6px; border: 1px solid var(--tinta); border-radius: 50%; }
   .facts-indicador i.activo { width: 18px; border-radius: 99px; background: var(--rojo); border-color: var(--rojo); }
+  .fact--cta { animation: none; }
+  .cafe-vapor path { animation-duration: 3.8s; }
   .fact__txt { font-size: 21px; }
   .fact__img { height: 130px; }
   .fact__img img { max-height: 130px; }
