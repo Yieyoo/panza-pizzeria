@@ -1,0 +1,23 @@
+PANZA PIZZERÍA — sitio web
+==========================
+
+Cómo abrirlo en VS Code
+1. Descomprime la carpeta "panza-web".
+2. En VS Code: Archivo > Abrir carpeta... > elige "panza-web".
+3. Instala la extensión "Live Server" (de Ritwick Dey).
+4. Clic derecho en index.html > "Open with Live Server".
+
+Estructura
+- index.html ............ todo el contenido de la página
+- css/styles.css ........ estilos (colores y tipografías arriba, en :root)
+- js/main.js ............ menú hamburguesa y pestañas del menú (celular)
+- img/ilustraciones/ .... dibujos con fondo transparente (PNG)
+- img/fotos/ ............ fotos optimizadas para web (JPG)
+
+Lo que falta llenar (busca "[" en index.html)
+- Precios ($[PRECIO]) y nombres de pizzas
+- Dirección, horario y teléfono/WhatsApp
+- Links de "Abrir en Maps", "Pedir por WhatsApp" y "Cotiza tu evento" (están como href="#")
+  Para WhatsApp usa: https://wa.me/52XXXXXXXXXX
+
+Para cambiar el rojo de la marca: edita --rojo en css/styles.css

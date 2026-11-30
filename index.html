@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panza Pizzería — Pizza napolitana y café de especialidad</title>
+  <meta name="description" content="Pizza napolitana de fermentación lenta, café de especialidad y catering para eventos. @panza_pizzeria">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=DM+Serif+Display:ital@0;1&family=Homemade+Apple&family=Patrick+Hand&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header" id="header">
+  <div class="header__inner">
+    <a href="#inicio" class="logo">
+      <span class="logo__nombre">Panza</span>
+      <span class="logo__sub">PIZZERÍA · CAFÉ</span>
+    </a>
+
+    <div class="header__acciones">
+      <a href="#visita" class="btn btn--rojo header__pide">Pide ahora</a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <svg class="icon-abrir" viewBox="0 0 24 24" fill="none" stroke="#1B1B1B" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-cerrar" viewBox="0 0 24 24" fill="none" stroke="#1B1B1B" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#menu">Menú</a>
+      <a href="#anatomia">La pizza</a>
+      <a href="#cafe">Café</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#visita" class="btn btn--rojo">Pide ahora</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section id="inicio">
+  <div class="contenedor hero">
+    <div class="hero__texto">
+      <p class="kicker">@panza_pizzeria · Pizzería &amp; café</p>
+      <h1>Pizza napolitana con mucha <span class="script">panza.</span></h1>
+      <p class="hero__lead">Masa de fermentación lenta, tomate simple y fresco, mozzarella y albahaca. Y para después, un café de especialidad.</p>
+      <div class="hero__botones">
+        <a href="#menu" class="btn btn--rojo">Ver el menú</a>
+        <a href="#visita" class="btn btn--linea">Cómo llegar</a>
+      </div>
+      <div class="necesidades">
+        <p class="necesidades__titulo">Necesidades básicas:</p>
+        <p class="script">1. Oxígeno</p>
+        <p class="script">2. Agua</p>
+        <div class="necesidades__fila">
+          <p class="script">3.</p>
+          <img src="img/ilustraciones/pizza.png" alt="Pizza">
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <div class="plato">
+        <img class="plato__pizza" src="img/ilustraciones/napoli.png" alt="Pizza napolitana Margherita recién horneada">
+        <img class="plato__mascota" src="img/ilustraciones/mascot.png" alt="">
+        <div class="plato__nota">
+          <p>Recién salida<br>del horno</p>
+          <svg width="70" height="54" viewBox="0 0 70 54" fill="none" stroke="#1B1B1B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M58 4 C 62 26, 44 42, 12 46"/><path d="M22 38 L12 46 L23 52"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BANDA ================= -->
+<div class="banda" aria-hidden="true">
+  <div class="banda__track">
+    <p>  PIZZA NAPOLITANA  ·  CAFÉ DE ESPECIALIDAD  ·  CROISSANTS  ·  FLAT WHITE  ·  DATE NIGHT  ·</p>
+    <p>  PIZZA NAPOLITANA  ·  CAFÉ DE ESPECIALIDAD  ·  CROISSANTS  ·  FLAT WHITE  ·  DATE NIGHT  ·</p>
+  </div>
+</div>
+
+<!-- ================= ANATOMÍA ================= -->
+<section id="anatomia">
+  <div class="contenedor anatomia">
+    <div class="anatomia__titulo">
+      <p class="kicker">Nº 01 — La pizza</p>
+      <h2 class="titulo-block">ANATOMÍA</h2>
+      <p class="titulo-block sub">DE UNA VERDADERA PIZZA NAPOLITANA</p>
+    </div>
+
+    <div class="anatomia__grid">
+      <div class="anatomia__col anatomia__col--izq">
+        <div class="etiqueta">
+          <p>Tomate:<br>simple y fresco</p>
+          <svg class="flecha" viewBox="0 0 96 40" aria-hidden="true"><path d="M6 6 C 30 4, 64 14, 88 32"/><path d="M77 33 L88 32 L86 21"/></svg>
+        </div>
+        <div class="etiqueta">
+          <svg class="flecha" viewBox="0 0 96 40" aria-hidden="true"><path d="M6 34 C 30 36, 64 26, 88 8"/><path d="M77 7 L88 8 L86 19"/></svg>
+          <p>Masa:<br>fermentación lenta</p>
+        </div>
+      </div>
+
+      <img class="anatomia__pizza" src="img/ilustraciones/napoli.png" alt="Pizza Margherita vista desde arriba">
+
+      <div class="anatomia__col anatomia__col--der">
+        <div class="etiqueta">
+          <p>Albahaca:<br>aroma clásico</p>
+          <svg class="flecha" viewBox="0 0 96 40" aria-hidden="true"><path d="M90 6 C 66 4, 32 14, 8 32"/><path d="M19 33 L8 32 L10 21"/></svg>
+        </div>
+        <div class="etiqueta">
+          <svg class="flecha" viewBox="0 0 96 40" aria-hidden="true"><path d="M90 34 C 66 36, 32 26, 8 8"/><path d="M19 7 L8 8 L10 19"/></svg>
+          <p>Mozzarella:<br>deli y fresco</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESO ================= -->
+<section id="proceso" class="seccion seccion--alt">
+  <div class="contenedor">
+    <div class="encabezado">
+      <div class="encabezado__izq">
+        <p class="kicker">Nº 02 — El proceso</p>
+        <h2 class="titulo-serif">Del horno <em>a tu mesa</em></h2>
+      </div>
+      <p class="mano" style="font-size: 24px; max-width: 380px;">Sin prisa, a mano y con fuego de verdad.</p>
+    </div>
+
+    <div class="pasos carrusel">
+      <figure class="paso">
+        <img class="foto" src="img/fotos/masas.jpg" alt="Discos de masa listos sobre la mesa de trabajo" loading="lazy">
+        <figcaption><span class="paso__num">1.</span><span class="paso__txt">Masa de fermentación lenta</span></figcaption>
+      </figure>
+      <figure class="paso">
+        <img class="foto" src="img/fotos/masa-al-aire.jpg" alt="Pizzero estirando la masa en el aire" loading="lazy">
+        <figcaption><span class="paso__num">2.</span><span class="paso__txt">Se estira a mano</span></figcaption>
+      </figure>
+      <figure class="paso">
+        <img class="foto" src="img/fotos/salsa-sobre-masa.jpg" alt="Salsa de tomate sobre la masa" loading="lazy">
+        <figcaption><span class="paso__num">3.</span><span class="paso__txt">Tomate simple y fresco</span></figcaption>
+      </figure>
+      <figure class="paso">
+        <img class="foto" src="img/fotos/pizza-entrando-al-horno.jpg" alt="Pizza entrando al horno encendido" loading="lazy">
+        <figcaption><span class="paso__num">4.</span><span class="paso__txt">Directo al fuego</span></figcaption>
+      </figure>
+    </div>
+    <p class="desliza">desliza →</p>
+
+    <figure class="foto-ancha">
+      <img class="foto" src="img/fotos/pizza-en-horno.jpg" alt="Pizza horneándose dentro del horno con flamas" loading="lazy">
+      <figcaption>fuego, masa y paciencia</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= MENÚ ================= -->
+<section id="menu" class="seccion">
+  <div class="contenedor">
+    <div class="encabezado">
+      <div class="encabezado__izq">
+        <p class="kicker">Nº 03 — El menú</p>
+        <h2 class="titulo-serif">Lo que sale <em>del horno</em></h2>
+      </div>
+      <p class="mano" style="font-size: 22px;">*precios en MXN</p>
+    </div>
+
+    <!-- Pestañas: solo se ven en celular -->
+    <div class="tabs" role="tablist" aria-label="Secciones del menú">
+      <button class="tab" type="button" role="tab" id="tab-pizzas" aria-controls="panel-pizzas" aria-selected="true">PIZZAS</button>
+      <button class="tab" type="button" role="tab" id="tab-cafe" aria-controls="panel-cafe" aria-selected="false">CAFÉ &amp; PAN</button>
+    </div>
+
+    <div class="menu-grid">
+      <!-- Pizzas -->
+      <div class="menu-col" id="panel-pizzas" role="tabpanel" aria-labelledby="tab-pizzas">
+        <div class="menu-col__head">
+          <h3>PIZZAS</h3>
+          <img src="img/ilustraciones/pizza.png" alt="" style="width: 120px;">
+        </div>
+        <figure class="menu-foto">
+          <img class="foto" src="img/fotos/margherita.jpg" alt="Pizza Margherita de cerca" loading="lazy">
+          <figcaption>la Margherita ↓</figcaption>
+        </figure>
+        <div class="platillo">
+          <div class="platillo__fila"><p class="platillo__nombre">Margherita</p><span class="platillo__puntos"></span><p class="platillo__precio">$[PRECIO]</p></div>
+          <p class="platillo__desc">Tomate, mozzarella, albahaca. La clásica napolitana.</p>
+        </div>
+        <div class="platillo">
+          <div class="platillo__fila"><p class="platillo__nombre">Pepperoni</p><span class="platillo__puntos"></span><p class="platillo__precio">$[PRECIO]</p></div>
+          <p class="platillo__desc">Tomate, mozzarella y pepperoni. [Ajusta la descripción]</p>
+        </div>
+        <div class="platillo">
+          <div class="platillo__fila"><p class="platillo__nombre">[Pizza de la casa]</p><span class="platillo__puntos"></span><p class="platillo__precio">$[PRECIO]</p></div>
+          <p class="platillo__desc">[Ingredientes]</p>
+        </div>
+        <div class="platillo">
+          <div class="platillo__fila"><p class="platillo__nombre">[Otra pizza]</p><span class="platillo__puntos"></span><p class="platillo__precio">$[PRECIO]</p></div>
+          <p class="platillo__desc">[Ingredientes]</p>
+        </div>
+      </div>
+
+      <!-- Café & pan -->
+      <div class="menu-col" id="panel-cafe" role="tabpanel" aria-labelledby="tab-cafe">
+        <div class="menu-col__head">
+          <h3>CAFÉ &amp; PAN</h3>
+          <img src="img/ilustraciones/cup.png" alt="" style="width: 76px;">
+        </div>
+        <div class="platillo">
+          <div class="platillo__fila"><p class="platillo__nombre">Flat white</p><span class="platillo__puntos"></span><p class="platillo__precio">$[PRECIO]</p></div>
+          <p class="platillo__desc">Doble espresso, leche microespumada, textura sedosa. Casi nada de espuma.</p>
+        </div>
+        <div class="platillo">
+          <div class="platillo__fila"><p class="platillo__nombre">Café de especialidad</p><span class="platillo__puntos"></span><p class="platillo__precio">$[PRECIO]</p></div>
+          <p class="platillo__desc">Granos seleccionados de productores mexicanos, tostado preciso.</p>
+        </div>
+        <div class="platillo">
+          <div class="platillo__fila"><p class="platillo__nombre">Croissant</p><span class="platillo__puntos"></span><p class="platillo__precio">$[PRECIO]</p></div>
+          <p class="platillo__desc">Recién horneado, crujiente y dorado, para disfrutarse sin apuro.</p>
+        </div>
+        <div class="platillo">
+          <div class="platillo__fila"><p class="platillo__nombre">[Bebida]</p><span class="platillo__puntos"></span><p class="platillo__precio">$[PRECIO]</p></div>
+          <p class="platillo__desc">[Descripción]</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAFÉ ================= -->
+<section id="cafe" class="seccion seccion--alt">
+  <div class="contenedor">
+    <div class="cafe-intro">
+      <div class="cafe-intro__txt">
+        <p class="kicker">Nº 04 — El café</p>
+        <h2>Café de especialidad</h2>
+        <p class="cafe-intro__frase">El café que servimos no es el de siempre.</p>
+        <div class="lista-mano">
+          <p>→ granos seleccionados</p>
+          <p>→ tostado preciso</p>
+          <p>→ productores mexicanos</p>
+          <p>→ extracción cuidada</p>
+        </div>
+        <p style="max-width: 480px; color: #2B2B2B;">Porque un buen café no amarga, no quema el estómago y no necesita azúcar para saber bien. Es una bebida viva.</p>
+      </div>
+      <div class="cafe-intro__img">
+        <img src="img/ilustraciones/specialty.png" alt="Ilustración: dos personas preparando café en una cafetera gigante" loading="lazy">
+        <p>para quienes valoran<br>lo que toman</p>
+      </div>
+    </div>
+
+    <div class="tarjetas">
+      <article class="tarjeta">
+        <div class="tarjeta__img"><img src="img/ilustraciones/latte.png" alt="" loading="lazy"></div>
+        <div>
+          <h3 class="tarjeta__titulo tarjeta__titulo--block">FLAT WHITE</h3>
+          <p class="texto-gris" style="font-size: 15px; margin-top: 10px;">Más intenso que un latte, más equilibrado que un cappuccino. Y después de una pizza, mejor.</p>
+          <p class="mano" style="margin-top: 10px;">Para los que saben pedir café.</p>
+        </div>
+      </article>
+      <article class="tarjeta">
+        <div class="tarjeta__img"><img src="img/ilustraciones/croissant.png" alt="" loading="lazy"></div>
+        <div>
+          <h3 class="tarjeta__titulo">Croissant</h3>
+          <p class="texto-gris" style="font-size: 15px; margin-top: 10px;">Tu desayuno estilo <span class="script" style="color: var(--rojo-texto);">francés</span>. Recién horneado, crujiente y dorado.</p>
+          <p class="mano" style="margin-top: 10px;">Pídelo con tu café.</p>
+        </div>
+      </article>
+      <article class="tarjeta">
+        <div class="tarjeta__img"><img src="img/ilustraciones/cafeto.png" alt="" loading="lazy"></div>
+        <div>
+          <h3 class="tarjeta__titulo">¿Sabías que…?</h3>
+          <p class="texto-gris" style="font-size: 15px; margin-top: 10px;">Un cafeto tarda hasta 4 años en dar frutos, y el café tiene más de 800 compuestos aromáticos: más que el vino.</p>
+          <p class="mano" style="margin-top: 10px;">Por eso lo tratamos con calma.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FUN PIZZA FACTS ================= -->
+<section id="facts" class="seccion">
+  <div class="contenedor">
+    <div class="facts-head">
+      <img src="img/ilustraciones/mascot2.png" alt="">
+      <div>
+        <p class="kicker" style="margin-bottom: 8px;">Nº 05 — Para la sobremesa</p>
+        <h2><span class="grande">FUN</span><span class="script">pizza</span><span class="grande">FACTS</span></h2>
+      </div>
+    </div>
+
+    <div class="facts carrusel">
+      <div class="fact">
+        <p class="fact__num">01</p>
+        <div class="fact__img"><img src="img/ilustraciones/chef.png" alt="" loading="lazy"></div>
+        <p class="fact__txt">En Estados Unidos se comen más de 3 mil millones de pizzas al año.</p>
+      </div>
+      <div class="fact">
+        <p class="fact__num">02</p>
+        <div class="fact__img"><img src="img/ilustraciones/box.png" alt="" loading="lazy" style="max-height: 120px;"></div>
+        <p class="fact__txt">El pizza delivery empezó en bicicleta. Hoy utilizan hasta robots.</p>
+      </div>
+      <div class="fact">
+        <p class="fact__num">03</p>
+        <div class="fact__img"><img src="img/ilustraciones/datenight.png" alt="" loading="lazy" style="max-height: 90px;"></div>
+        <p class="fact__txt">El sábado en la noche es cuando más pizza se consume.</p>
+      </div>
+      <div class="fact">
+        <p class="fact__num">04</p>
+        <div class="fact__img"><img src="img/ilustraciones/pepperoni.png" alt="" loading="lazy" style="max-height: 130px;"></div>
+        <p class="fact__txt">El pepperoni es el topping más pedido en Estados Unidos.</p>
+      </div>
+      <div class="fact">
+        <p class="fact__num">05</p>
+        <div class="fact__img"><img src="img/ilustraciones/alien.png" alt="" loading="lazy"></div>
+        <p class="fact__txt">La NASA investigó cómo hacer pizza en impresión 3D para astronautas.</p>
+      </div>
+      <div class="fact">
+        <p class="fact__num">06</p>
+        <div class="fact__img"><img src="img/ilustraciones/mascot.png" alt="" loading="lazy"></div>
+        <p class="fact__txt">En Nápoles hubo una época donde la pizza se desayunaba, comía y cenaba.</p>
+      </div>
+      <div class="fact">
+        <p class="fact__num">07</p>
+        <div class="fact__img"><p class="fact__mil">1000+</p></div>
+        <p class="fact__txt">La palabra “pizza” existe desde hace más de 1000 años.</p>
+      </div>
+      <a href="#visita" class="fact fact--cta">
+        <p class="fact__num">08</p>
+        <p class="titulo-block">¿YA TE DIO HAMBRE?</p>
+        <p class="mano" style="font-size: 24px;">Pide tu pizza →</p>
+      </a>
+    </div>
+    <p class="desliza">desliza →</p>
+  </div>
+</section>
+
+<!-- ================= SEÑALES ================= -->
+<section class="seccion seccion--alt">
+  <div class="contenedor senales">
+    <div class="senales__txt">
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <p class="kicker">Nº 06 — Diagnóstico</p>
+        <h2 class="titulo-block">SEÑALES DE QUE NECESITAS PIZZA HOY</h2>
+      </div>
+      <ol>
+        <li><span>1.</span><span>NO SABES QUÉ COMER</span></li>
+        <li><span>2.</span><span>TUVISTE UN DÍA PESADO</span></li>
+        <li><span>3.</span><span>QUIERES ALGO RICO SIN PENSAR</span></li>
+        <li><span>4.</span><span>SE TE ANTOJA “ALGO” PERO NO SABES QUÉ</span></li>
+        <li><span>5.</span><span>NO QUIERES COCINAR</span></li>
+      </ol>
+    </div>
+    <div class="senales__img">
+      <img src="img/ilustraciones/thinker.png" alt="Ilustración: persona pensando qué comer" loading="lazy">
+      <img src="img/ilustraciones/pan.png" alt="" loading="lazy">
+      <p>¿y si… pizza?</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EVENTOS ================= -->
+<section id="eventos" class="seccion">
+  <div class="contenedor eventos">
+    <div class="eventos__txt">
+      <p class="kicker">Nº 07 — Eventos &amp; catering</p>
+      <h2 class="titulo-serif">Panza <em>en tu evento</em></h2>
+      <p style="max-width: 460px; font-size: 18px; color: #2B2B2B;">Pizzas, bruschettas y mesas para compartir en tu boda, cumpleaños o evento de empresa. [Detalles del servicio: número de personas, zona de cobertura]</p>
+      <div class="eventos__lista">
+        <p>→ pizza napolitana al momento</p>
+        <p>→ bruschettas y entradas</p>
+        <p>→ mesas para compartir</p>
+      </div>
+      <div><a href="#" class="btn btn--rojo">Cotiza tu evento</a></div>
+    </div>
+    <div class="collage">
+      <img class="foto" src="img/fotos/chef-catering.jpg" alt="Chef de Panza sirviendo en un evento" loading="lazy">
+      <img class="foto" src="img/fotos/catering-bruschettas.jpg" alt="Bruschettas de tomate y aceituna" loading="lazy">
+      <img class="foto" src="img/fotos/catering-prosciutto.jpg" alt="Bocados con prosciutto y flores comestibles" loading="lazy">
+      <img class="foto" src="img/fotos/catering-mesa.jpg" alt="Mesa de catering con tostadas y ensaladas" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ================= VISITA ================= -->
+<section id="visita" class="seccion">
+  <div class="contenedor visita">
+    <div class="visita__top">
+      <h2 class="titulo-block">SÍ.. ES HOY.<br>SE TE ANTOJA UNA PIZZA DE PANZA</h2>
+      <div class="visita__foto">
+        <img class="foto" src="img/fotos/horno-pizza-pala.jpg" alt="Pizza Margherita saliendo del horno en la pala" loading="lazy">
+        <img src="img/ilustraciones/pizza.png" alt="" loading="lazy">
+      </div>
+    </div>
+
+    <div class="datos">
+      <div class="dato">
+        <p class="kicker">Dirección</p>
+        <p class="dato__valor">[Calle y número]<br>[Colonia, Ciudad]</p>
+        <a href="#" target="_blank" rel="noopener">Abrir en Maps →</a>
+      </div>
+      <div class="dato">
+        <p class="kicker">Horario</p>
+        <p class="dato__valor">[Lun – Jue · 00:00 – 00:00]<br>[Vie – Dom · 00:00 – 00:00]</p>
+      </div>
+      <div class="dato">
+        <p class="kicker">Pedidos</p>
+        <p class="dato__valor">[Teléfono / WhatsApp]</p>
+        <a href="#" target="_blank" rel="noopener">Pedir por WhatsApp →</a>
+      </div>
+      <div class="dato">
+        <p class="kicker">Síguenos</p>
+        <a class="dato__valor" href="https://instagram.com/panza_pizzeria" target="_blank" rel="noopener">@panza_pizzeria</a>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer__marca">
+        <img src="img/ilustraciones/bean.png" alt="" loading="lazy">
+        <p style="font-family: var(--f-serif); font-size: 34px; line-height: 1; color: var(--rojo);">Panza</p>
+      </div>
+      <small>© <span id="anio">2026</span> Panza Pizzería · Pizza napolitana &amp; café de especialidad</small>
+    </footer>
+  </div>
+</section>
+
+</main>
+
+<!-- Barra fija inferior (solo celular) -->
+<div class="barra-movil">
+  <a href="#menu" class="btn btn--linea">Menú</a>
+  <a href="#" class="btn btn--rojo">Pedir por WhatsApp</a>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
