@@ -347,25 +347,30 @@ body::after {
   .plato__nota svg { display: none; }
 
 
-  /* Anatomía: pizza en capas al centro, descripciones y flechas debajo */
+  /* Anatomía: capas y etiquetas alineadas por ingrediente */
   .anatomia { gap: 24px; }
   .anatomia__titulo h2 { font-size: clamp(46px, 13vw, 60px); }
   .anatomia__titulo .sub { font-size: clamp(18px, 5vw, 22px); }
   .anatomia__escena { height: min(76vh, calc(100vh - 86px)); height: min(76svh, calc(100svh - 86px)); min-height: 440px; max-height: 680px; }
-  .anatomia__capas { inset: 0 0 40%; }
-  .anatomia__capa--albahaca { top: 0; width: 44%; height: 18%; transform: translateX(-50%) scaleX(1.1); }
-  .anatomia__capa--mozzarella { top: 23%; width: 62%; height: 18%; transform: translateX(-50%) scaleX(1.25); }
-  .anatomia__capa--tomate { top: 46%; width: 62%; height: 18%; transform: translateX(-50%) scaleX(1.55); }
-  .anatomia__capa--masa { top: 69%; width: 86%; height: 23%; transform: translateX(-50%) scaleX(1.28); }
-  .anatomia__pizza-final { top: 56%; width: 92%; height: 64%; }
+  .anatomia__capas { inset: 0; }
+  .anatomia__capa { left: 0; transform: none; }
+  .anatomia__capa--albahaca { top: 2%; width: 52%; height: 18%; }
+  .anatomia__capa--mozzarella { top: 26%; width: 52%; height: 17%; }
+  .anatomia__capa--tomate { top: 50%; width: 52%; height: 18%; }
+  .anatomia__capa--masa { top: 74%; width: 56%; height: 22%; }
+  .anatomia__pizza-final { top: 50%; width: 92%; height: 72%; }
   .anatomia__flechas { display: none; }
-  .anatomia__leyenda { inset: auto 0 0; height: 40%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 0 12px; padding-top: 10px; border-top: 1px solid rgba(181, 58, 36, .3); }
-  .anatomia__nota { position: relative; inset: auto; width: 100%; min-height: 0; grid-template-columns: minmax(0, 1fr) 26px; grid-template-rows: auto auto; align-items: center; gap: 3px 6px; padding: 7px 0; }
+  .anatomia__leyenda { inset: 0; height: auto; display: block; padding: 0; border: 0; }
+  .anatomia__nota { position: absolute; right: 0; left: auto; width: 43%; min-height: 0; grid-template-columns: 22px minmax(0, 1fr); grid-template-rows: auto auto; align-items: start; gap: 3px 7px; padding: 0; }
+  .anatomia__nota--albahaca { top: 5%; }
+  .anatomia__nota--mozzarella { top: 29%; }
+  .anatomia__nota--tomate { top: 53%; }
+  .anatomia__nota--masa { top: 77%; }
   .anatomia__nota > span { grid-column: 1; grid-row: 1; font-size: 9px; padding: 0; }
-  .anatomia__nota p { grid-column: 1; grid-row: 2; gap: 2px; }
-  .anatomia__nota strong { font-size: clamp(15px, 4.2vw, 20px); line-height: 1.05; }
-  .anatomia__nota small { font-size: 10px; line-height: 1.2; }
-  .anatomia__nota > svg { display: block; grid-column: 2; grid-row: 1 / 3; align-self: center; width: 26px; height: 24px; margin: 0; fill: none; stroke: var(--rojo-texto); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .anatomia__nota p { grid-column: 2; grid-row: 1 / 3; gap: 3px; }
+  .anatomia__nota strong { font-size: clamp(16px, 4.6vw, 20px); line-height: 1.08; }
+  .anatomia__nota small { font-size: 10px; line-height: 1.25; }
+  .anatomia__nota > svg { display: block; grid-column: 1; grid-row: 2; align-self: start; width: 22px; height: 30px; margin: 1px 0 0; fill: none; stroke: var(--rojo-texto); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
   .encabezado { margin-bottom: 24px; }
   .titulo-serif { font-size: 46px; }
