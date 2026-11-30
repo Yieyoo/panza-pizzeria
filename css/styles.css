@@ -431,28 +431,41 @@ body::after {
   .foto-ancha { margin-top: 24px; }
   .foto-ancha .foto { height: auto; aspect-ratio: 4 / 3; }
 
-  /* Fun facts: mosaico de 2 columnas, todos a la vista */
-  .facts-head { flex-wrap: nowrap; gap: 16px; margin-bottom: 24px; }
-  .facts-head img { width: 88px; }
+  /* Fun facts: mosaico compacto 2x4, cabe en una pantalla */
+  #facts .contenedor { padding-top: 28px; padding-bottom: 28px; }
+  .facts-head { flex-wrap: nowrap; gap: 12px; margin-bottom: 14px; }
+  .facts-head img { width: 58px; }
+  .facts-head .kicker { font-size: 10px; margin-bottom: 4px !important; }
+  .facts-head .grande { font-size: 34px; }
+  .facts-head .script { font-size: 26px; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fact { min-height: 0; padding: 14px; gap: 10px; }
-  .fact__img { height: 76px; }
-  .fact__img img { max-height: 76px !important; }
-  .fact__txt { font-size: 15px; line-height: 1.25; }
-  .fact__mil { font-size: 50px; }
-  .fact--cta .titulo-block { font-size: 26px; }
-  .fact--cta .mano { font-size: 18px !important; }
+  .fact { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr; align-items: start; gap: 4px 6px; min-height: 0; padding: 9px 10px; }
+  .fact__num { font-size: 11px; }
+  .fact__img { grid-column: 2; grid-row: 1; height: 34px; justify-content: flex-end; }
+  .fact__img img { max-height: 34px !important; max-width: 52px; }
+  .fact__txt { grid-column: 1 / -1; font-size: 12.5px; line-height: 1.2; }
+  .fact__mil { font-size: 26px; }
+  .fact--cta { display: flex; justify-content: space-between; gap: 2px; }
+  .fact--cta .titulo-block { font-size: 19px; }
+  .fact--cta .mano { font-size: 15px !important; }
 
-  /* Señales */
-  .senales { gap: 24px; }
-  .senales li span:first-child { font-size: 24px; min-width: 26px; }
-  .senales li span:last-child { font-size: 22px; }
-  .senales__img { min-height: 0; }
+  /* Señales: compacta, cabe en una pantalla */
+  .senales { gap: 14px; padding-top: 28px; padding-bottom: 24px; }
+  .senales__txt { gap: 14px; }
+  .senales h2 { font-size: 34px; }
+  .senales li { padding: 8px 0; gap: 12px; }
+  .senales li span:first-child { font-size: 20px; min-width: 22px; }
+  .senales li span:last-child { font-size: 17px; }
+  .senales__check { width: 22px; height: 22px; margin-top: -11px; }
+  .senales__img { min-height: 0; gap: 16px; }
+  .senales__img img:first-child { width: 96px; }
+  .senales__img img:nth-child(2) { width: 112px; margin-bottom: 4px; }
+  .senales__img p { font-size: 20px; top: 0; right: 2%; }
 
   /* Eventos: texto arriba y mosaico de fotos con la lista al lado */
   .eventos {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch;
-    grid-template-areas: "k k" "t t" "p p" "f1 f2" "f1 f3" "l f4" "b b";
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: stretch;
+    grid-template-areas: "k k k" "t t t" "p p p" "f1 f2 f3" "l l f4" "b b b";
   }
   .eventos__txt, .collage { display: contents; }
   .eventos__txt > .kicker { grid-area: k; }
@@ -460,14 +473,14 @@ body::after {
   .eventos__txt > p:not(.kicker) { grid-area: p; font-size: 16px !important; margin-bottom: 10px; }
   .eventos__lista {
     grid-area: l; display: flex; flex-direction: column; justify-content: center;
-    padding: 12px 14px; background: var(--rojo); border: var(--linea);
+    padding: 6px 12px; background: var(--rojo); border: var(--linea);
   }
-  .eventos__lista p { font-size: 17px; line-height: 1.2; color: var(--crema); border-color: rgba(246, 240, 232, .45); padding: 7px 0; }
+  .eventos__lista p { font-size: 15px; line-height: 1.15; white-space: nowrap; color: var(--crema); border-color: rgba(246, 240, 232, .45); padding: 5px 0; }
   .eventos__lista p:last-child { border-bottom: 0; }
   .eventos__txt > div:last-child { grid-area: b; margin-top: 8px; }
   .eventos__txt > div:last-child .btn { display: block; }
   .collage .foto { margin-top: 0 !important; aspect-ratio: 1 / 1; }
-  .collage .foto:nth-child(1) { grid-area: f1; height: 100%; aspect-ratio: auto; }
+  .collage .foto:nth-child(1) { grid-area: f1; }
   .collage .foto:nth-child(2) { grid-area: f2; }
   .collage .foto:nth-child(3) { grid-area: f3; }
   .collage .foto:nth-child(4) { grid-area: f4; }

@@ -470,10 +470,10 @@
 
     gsap.from('.dato', { y: 20, autoAlpha: 0, duration: 0.6, stagger: 0.1, ease: 'expo.out', scrollTrigger: unaVez('.datos', 'top 85%') });
 
-    // Grano de café corriendo en su lugar.
     const grano = $('.footer__marca img');
-    gsap.to(grano, { keyframes: [{ x: -7, duration: 0.55 }, { x: 7, duration: 0.55 }], ease: 'sine.inOut', repeat: -1, scrollTrigger: enPantalla('.footer__marca') });
-    gsap.to(grano, { y: -5, rotation: 3, duration: 0.14, yoyo: true, repeat: -1, ease: 'power1.out', scrollTrigger: enPantalla('.footer__marca') });
+    // Grano de café: se mece despacio, como trotando tranquilo.
+    gsap.to(grano, { keyframes: [{ x: -6, duration: 1.6 }, { x: 6, duration: 1.6 }], ease: 'sine.inOut', repeat: -1, scrollTrigger: enPantalla('.footer__marca') });
+    gsap.to(grano, { y: -4, rotation: 3, duration: 0.8, yoyo: true, repeat: -1, ease: 'sine.inOut', scrollTrigger: enPantalla('.footer__marca') });
   }
 
   /* ---------------------------------------------------------
