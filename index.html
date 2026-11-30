@@ -53,7 +53,8 @@
     </a>
 
     <div class="header__acciones">
-      <a href="#visita" class="btn btn--rojo header__pide">Pide ahora</a>
+      <a href="#menu" class="btn btn--linea header__menu">Menú</a>
+      <a href="#" class="header__wa" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.07.9.9-2.99-.2-.31a8.2 8.2 0 1 1 6.85 3.73Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.17-.29.19-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.85 2.03 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.17 3.68c1.55.67 2.16.73 2.94.61.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.15-1.17-.06-.1-.22-.17-.46-.29Z"/></svg></a>
       <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
         <svg class="icon-abrir" viewBox="0 0 24 24" fill="none" stroke="#1B1B1B" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         <svg class="icon-cerrar" viewBox="0 0 24 24" fill="none" stroke="#1B1B1B" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -63,7 +64,6 @@
     <nav class="nav" id="nav" aria-label="Principal">
       <a href="#menu">Menú</a>
       <a href="#anatomia">La pizza</a>
-      <a href="#cafe">Café</a>
       <a href="#eventos">Eventos</a>
       <a href="#visita" class="btn btn--rojo">Pide ahora</a>
     </nav>
@@ -82,15 +82,6 @@
       <div class="hero__botones">
         <a href="#menu" class="btn btn--rojo">Ver el menú</a>
         <a href="#visita" class="btn btn--linea">Cómo llegar</a>
-      </div>
-      <div class="necesidades">
-        <p class="necesidades__titulo">Necesidades básicas:</p>
-        <p class="script">1. Oxígeno</p>
-        <p class="script">2. Agua</p>
-        <div class="necesidades__fila">
-          <p class="script">3.</p>
-          <img src="img/ilustraciones/pizza.png" width="470" height="375" alt="Pizza">
-        </div>
       </div>
     </div>
 
@@ -153,12 +144,75 @@
   </div>
 </section>
 
+<!-- ================= MENÚ ================= -->
+<section id="menu" class="seccion">
+  <div class="contenedor">
+    <div class="encabezado">
+      <div class="encabezado__izq">
+        <p class="kicker">Nº 02 — El menú</p>
+        <h2 class="titulo-serif">Lo que sale <em>del horno</em></h2>
+      </div>
+      <p class="mano" style="font-size: 22px;">*precios en MXN</p>
+    </div>
+
+    <div class="menu-grid">
+      <!-- Pizzas -->
+      <div class="menu-col" id="panel-pizzas">
+        <div class="menu-col__head">
+          <h3>PIZZAS</h3>
+          <img src="img/ilustraciones/pizza.png" width="470" height="375" alt="" style="width: 120px;">
+        </div>
+        <div class="platillo">
+          <div class="platillo__fila"><p class="platillo__nombre">Margherita</p><span class="platillo__puntos"></span><p class="platillo__precio">$[PRECIO]</p></div>
+          <p class="platillo__desc">Tomate, mozzarella, albahaca. La clásica napolitana.</p>
+        </div>
+        <div class="platillo">
+          <div class="platillo__fila"><p class="platillo__nombre">Pepperoni</p><span class="platillo__puntos"></span><p class="platillo__precio">$[PRECIO]</p></div>
+          <p class="platillo__desc">Tomate, mozzarella y pepperoni. [Ajusta la descripción]</p>
+        </div>
+        <div class="platillo">
+          <div class="platillo__fila"><p class="platillo__nombre">[Pizza de la casa]</p><span class="platillo__puntos"></span><p class="platillo__precio">$[PRECIO]</p></div>
+          <p class="platillo__desc">[Ingredientes]</p>
+        </div>
+        <div class="platillo">
+          <div class="platillo__fila"><p class="platillo__nombre">[Otra pizza]</p><span class="platillo__puntos"></span><p class="platillo__precio">$[PRECIO]</p></div>
+          <p class="platillo__desc">[Ingredientes]</p>
+        </div>
+      </div>
+
+      <!-- Café & pan -->
+      <div class="menu-col" id="panel-cafe">
+        <div class="menu-col__head">
+          <h3>CAFÉ &amp; PAN</h3>
+          <span class="taza"><img src="img/ilustraciones/cup.png" width="394" height="408" alt="" style="width: 76px;"></span>
+        </div>
+        <div class="platillo">
+          <div class="platillo__fila"><p class="platillo__nombre">Flat white</p><span class="platillo__puntos"></span><p class="platillo__precio">$[PRECIO]</p></div>
+          <p class="platillo__desc">Doble espresso, leche microespumada, textura sedosa. Casi nada de espuma.</p>
+        </div>
+        <div class="platillo">
+          <div class="platillo__fila"><p class="platillo__nombre">Café de especialidad</p><span class="platillo__puntos"></span><p class="platillo__precio">$[PRECIO]</p></div>
+          <p class="platillo__desc">Granos seleccionados de productores mexicanos, tostado preciso.</p>
+        </div>
+        <div class="platillo">
+          <div class="platillo__fila"><p class="platillo__nombre">Croissant</p><span class="platillo__puntos"></span><p class="platillo__precio">$[PRECIO]</p></div>
+          <p class="platillo__desc">Recién horneado, crujiente y dorado, para disfrutarse sin apuro.</p>
+        </div>
+        <div class="platillo">
+          <div class="platillo__fila"><p class="platillo__nombre">[Bebida]</p><span class="platillo__puntos"></span><p class="platillo__precio">$[PRECIO]</p></div>
+          <p class="platillo__desc">[Descripción]</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= PROCESO ================= -->
 <section id="proceso" class="seccion seccion--alt">
   <div class="contenedor">
     <div class="encabezado">
       <div class="encabezado__izq">
-        <p class="kicker">Nº 02 — El proceso</p>
+        <p class="kicker">Nº 03 — El proceso</p>
         <h2 class="titulo-serif">Del horno <em>a tu mesa</em></h2>
       </div>
       <p class="mano" style="font-size: 24px; max-width: 380px;">Sin prisa, a mano y con fuego de verdad.</p>
@@ -191,143 +245,18 @@
   </div>
 </section>
 
-<!-- ================= MENÚ ================= -->
-<section id="menu" class="seccion">
-  <div class="contenedor">
-    <div class="encabezado">
-      <div class="encabezado__izq">
-        <p class="kicker">Nº 03 — El menú</p>
-        <h2 class="titulo-serif">Lo que sale <em>del horno</em></h2>
-      </div>
-      <p class="mano" style="font-size: 22px;">*precios en MXN</p>
-    </div>
-
-    <!-- Pestañas: solo se ven en celular -->
-    <div class="tabs" role="tablist" aria-label="Secciones del menú">
-      <button class="tab" type="button" role="tab" id="tab-pizzas" aria-controls="panel-pizzas" aria-selected="true">PIZZAS</button>
-      <button class="tab" type="button" role="tab" id="tab-cafe" aria-controls="panel-cafe" aria-selected="false">CAFÉ &amp; PAN</button>
-    </div>
-
-    <div class="menu-grid">
-      <!-- Pizzas -->
-      <div class="menu-col" id="panel-pizzas" role="tabpanel" aria-labelledby="tab-pizzas">
-        <div class="menu-col__head">
-          <h3>PIZZAS</h3>
-          <img src="img/ilustraciones/pizza.png" width="470" height="375" alt="" style="width: 120px;">
-        </div>
-        <figure class="menu-foto">
-          <div class="menu-foto__marco"><img class="foto" src="img/fotos/margherita.jpg" width="1051" height="1400" alt="Pizza Margherita de cerca" loading="lazy"></div>
-          <figcaption>la Margherita ↓</figcaption>
-        </figure>
-        <div class="platillo">
-          <div class="platillo__fila"><p class="platillo__nombre">Margherita</p><span class="platillo__puntos"></span><p class="platillo__precio">$[PRECIO]</p></div>
-          <p class="platillo__desc">Tomate, mozzarella, albahaca. La clásica napolitana.</p>
-        </div>
-        <div class="platillo">
-          <div class="platillo__fila"><p class="platillo__nombre">Pepperoni</p><span class="platillo__puntos"></span><p class="platillo__precio">$[PRECIO]</p></div>
-          <p class="platillo__desc">Tomate, mozzarella y pepperoni. [Ajusta la descripción]</p>
-        </div>
-        <div class="platillo">
-          <div class="platillo__fila"><p class="platillo__nombre">[Pizza de la casa]</p><span class="platillo__puntos"></span><p class="platillo__precio">$[PRECIO]</p></div>
-          <p class="platillo__desc">[Ingredientes]</p>
-        </div>
-        <div class="platillo">
-          <div class="platillo__fila"><p class="platillo__nombre">[Otra pizza]</p><span class="platillo__puntos"></span><p class="platillo__precio">$[PRECIO]</p></div>
-          <p class="platillo__desc">[Ingredientes]</p>
-        </div>
-      </div>
-
-      <!-- Café & pan -->
-      <div class="menu-col" id="panel-cafe" role="tabpanel" aria-labelledby="tab-cafe">
-        <div class="menu-col__head">
-          <h3>CAFÉ &amp; PAN</h3>
-          <span class="taza"><img src="img/ilustraciones/cup.png" width="394" height="408" alt="" style="width: 76px;"></span>
-        </div>
-        <div class="platillo">
-          <div class="platillo__fila"><p class="platillo__nombre">Flat white</p><span class="platillo__puntos"></span><p class="platillo__precio">$[PRECIO]</p></div>
-          <p class="platillo__desc">Doble espresso, leche microespumada, textura sedosa. Casi nada de espuma.</p>
-        </div>
-        <div class="platillo">
-          <div class="platillo__fila"><p class="platillo__nombre">Café de especialidad</p><span class="platillo__puntos"></span><p class="platillo__precio">$[PRECIO]</p></div>
-          <p class="platillo__desc">Granos seleccionados de productores mexicanos, tostado preciso.</p>
-        </div>
-        <div class="platillo">
-          <div class="platillo__fila"><p class="platillo__nombre">Croissant</p><span class="platillo__puntos"></span><p class="platillo__precio">$[PRECIO]</p></div>
-          <p class="platillo__desc">Recién horneado, crujiente y dorado, para disfrutarse sin apuro.</p>
-        </div>
-        <div class="platillo">
-          <div class="platillo__fila"><p class="platillo__nombre">[Bebida]</p><span class="platillo__puntos"></span><p class="platillo__precio">$[PRECIO]</p></div>
-          <p class="platillo__desc">[Descripción]</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CAFÉ ================= -->
-<section id="cafe" class="seccion seccion--alt">
-  <div class="contenedor">
-    <div class="cafe-intro">
-      <div class="cafe-intro__txt">
-        <p class="kicker">Nº 04 — El café</p>
-        <h2>Café de especialidad</h2>
-        <p class="cafe-intro__frase">El café que servimos no es el de siempre.</p>
-        <div class="lista-mano">
-          <p>→ granos seleccionados</p>
-          <p>→ tostado preciso</p>
-          <p>→ productores mexicanos</p>
-          <p>→ extracción cuidada</p>
-        </div>
-        <p style="max-width: 480px; color: #2B2B2B;">Porque un buen café no amarga, no quema el estómago y no necesita azúcar para saber bien. Es una bebida viva.</p>
-      </div>
-      <div class="cafe-intro__img">
-        <img src="img/ilustraciones/specialty.png" width="472" height="542" alt="Ilustración: dos personas preparando café en una cafetera gigante" loading="lazy">
-        <p>para quienes valoran<br>lo que toman</p>
-      </div>
-    </div>
-
-    <div class="tarjetas carrusel">
-      <article class="tarjeta">
-        <div class="tarjeta__img"><img src="img/ilustraciones/latte.png" width="488" height="584" alt="" loading="lazy"></div>
-        <div>
-          <h3 class="tarjeta__titulo tarjeta__titulo--block">FLAT WHITE</h3>
-          <p class="texto-gris" style="font-size: 15px; margin-top: 10px;">Más intenso que un latte, más equilibrado que un cappuccino. Y después de una pizza, mejor.</p>
-          <p class="mano" style="margin-top: 10px;">Para los que saben pedir café.</p>
-        </div>
-      </article>
-      <article class="tarjeta">
-        <div class="tarjeta__img"><img src="img/ilustraciones/croissant.png" width="451" height="367" alt="" loading="lazy"></div>
-        <div>
-          <h3 class="tarjeta__titulo">Croissant</h3>
-          <p class="texto-gris" style="font-size: 15px; margin-top: 10px;">Tu desayuno estilo <span class="script" style="color: var(--rojo-texto);">francés</span>. Recién horneado, crujiente y dorado.</p>
-          <p class="mano" style="margin-top: 10px;">Pídelo con tu café.</p>
-        </div>
-      </article>
-      <article class="tarjeta">
-        <div class="tarjeta__img"><img src="img/ilustraciones/cafeto.png" width="440" height="406" alt="" loading="lazy"></div>
-        <div>
-          <h3 class="tarjeta__titulo">¿Sabías que…?</h3>
-          <p class="texto-gris" style="font-size: 15px; margin-top: 10px;">Un cafeto tarda hasta 4 años en dar frutos, y el café tiene más de 800 compuestos aromáticos: más que el vino.</p>
-          <p class="mano" style="margin-top: 10px;">Por eso lo tratamos con calma.</p>
-        </div>
-      </article>
-    </div>
-    <p class="desliza">desliza →</p>
-  </div>
-</section>
-
 <!-- ================= FUN PIZZA FACTS ================= -->
 <section id="facts" class="seccion">
   <div class="contenedor">
     <div class="facts-head">
       <img src="img/ilustraciones/mascot2.png" width="282" height="314" alt="">
       <div>
-        <p class="kicker" style="margin-bottom: 8px;">Nº 05 — Para la sobremesa</p>
+        <p class="kicker" style="margin-bottom: 8px;">Nº 04 — Para la sobremesa</p>
         <h2><span class="grande">FUN</span><span class="script">pizza</span><span class="grande">FACTS</span></h2>
       </div>
     </div>
 
-    <div class="facts carrusel">
+    <div class="facts">
       <div class="fact">
         <p class="fact__num">01</p>
         <div class="fact__img"><img src="img/ilustraciones/chef.png" width="370" height="460" alt="" loading="lazy"></div>
@@ -369,17 +298,15 @@
         <p class="mano" style="font-size: 24px;">Pide tu pizza →</p>
       </a>
     </div>
-    <div class="facts-indicador" aria-hidden="true"></div>
-    <p class="desliza">desliza →</p>
   </div>
 </section>
 
 <!-- ================= SEÑALES ================= -->
-<section class="seccion seccion--alt seccion--senales">
+<section class="seccion seccion--alt">
   <div class="contenedor senales">
     <div class="senales__txt">
       <div style="display: flex; flex-direction: column; gap: 10px;">
-        <p class="kicker">Nº 06 — Diagnóstico</p>
+        <p class="kicker">Nº 05 — Diagnóstico</p>
         <h2 class="titulo-block">SEÑALES DE QUE NECESITAS PIZZA HOY</h2>
       </div>
       <ol>
@@ -402,7 +329,7 @@
 <section id="eventos" class="seccion">
   <div class="contenedor eventos">
     <div class="eventos__txt">
-      <p class="kicker">Nº 07 — Eventos &amp; catering</p>
+      <p class="kicker">Nº 06 — Eventos &amp; catering</p>
       <h2 class="titulo-serif">Panza <em>en tu evento</em></h2>
       <p style="max-width: 460px; font-size: 18px; color: #2B2B2B;">Pizzas, bruschettas y mesas para compartir en tu boda, cumpleaños o evento de empresa. [Detalles del servicio: número de personas, zona de cobertura]</p>
       <div class="eventos__lista">
@@ -412,13 +339,12 @@
       </div>
       <div><a href="#" class="btn btn--rojo">Cotiza tu evento</a></div>
     </div>
-    <div class="collage carrusel">
+    <div class="collage">
       <img class="foto" src="img/fotos/chef-catering.jpg" width="1050" height="1400" alt="Chef de Panza sirviendo en un evento" loading="lazy">
       <img class="foto" src="img/fotos/catering-bruschettas.jpg" width="1050" height="1400" alt="Bruschettas de tomate y aceituna" loading="lazy">
       <img class="foto" src="img/fotos/catering-prosciutto.jpg" width="1050" height="1400" alt="Bocados con prosciutto y flores comestibles" loading="lazy">
       <img class="foto" src="img/fotos/catering-mesa.jpg" width="1051" height="1400" alt="Mesa de catering con tostadas y ensaladas" loading="lazy">
     </div>
-    <p class="desliza">desliza →</p>
   </div>
 </section>
 
@@ -465,12 +391,6 @@
 </section>
 
 </main>
-
-<!-- Barra fija inferior (solo celular) -->
-<div class="barra-movil">
-  <a href="#menu" class="btn btn--linea">Menú</a>
-  <a href="#" class="btn btn--rojo">Pedir por WhatsApp</a>
-</div>
 
 <script src="js/main.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>

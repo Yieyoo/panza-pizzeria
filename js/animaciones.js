@@ -73,17 +73,6 @@
     $('.taza')?.insertAdjacentHTML('beforeend',
       '<svg class="cafe-vapor" viewBox="0 0 44 40" aria-hidden="true" focusable="false"><path d="M12 38c-6-7 6-11 0-18s5-11 1-18"/><path d="M22 38c-6-7 6-11 0-18s5-11 1-18"/><path d="M32 38c-6-7 6-11 0-18s5-11 1-18"/></svg>');
 
-    // Indicador de puntos del carrusel de facts (celular).
-    const facts = $$('.fact');
-    const puntos = $('.facts-indicador');
-    puntos.innerHTML = facts.map((_, i) => `<i${i ? '' : ' class="activo"'}></i>`).join('');
-    const marcas = $$('i', puntos);
-    const io = new IntersectionObserver((entradas) => {
-      const visible = entradas.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) marcas.forEach((m, i) => m.classList.toggle('activo', facts[i] === visible.target));
-    }, { root: $('.facts'), threshold: [0.55, 0.8] });
-    facts.forEach((f) => io.observe(f));
-
     // Las imágenes llevan width/height en el HTML y reservan su espacio desde el inicio.
     // Así evitamos refrescar todos los triggers cada vez que termina una descarga lazy.
   }
@@ -139,7 +128,7 @@
       .set(lineas.masks, { overflow: 'visible' })
       .fromTo('.hero h1 .script', { clipPath: OCULTO }, { clipPath: ESCRITO, duration: 1, ease: 'power1.inOut' }, '-=0.25')
       .call(() => { h1.classList.add('escrito'); lineas.revert(); })
-      .fromTo('.hero__lead, .hero__botones, .necesidades__titulo', { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.1 }, 0.55)
+      .fromTo('.hero__lead, .hero__botones', { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.1 }, 0.55)
       // Visual: círculo, pizza, mascota y nota.
       .to(aro, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut' }, 0.15)
       .fromTo(pizza, { autoAlpha: 0, scale: 0.86, rotation: -16 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 1.3, ease: 'back.out(1.3)' }, 0.35)
@@ -160,16 +149,6 @@
         { rotation: -6, duration: 0.45, ease: 'back.out(3)' },
       ],
       repeat: -1, repeatDelay: c.movil ? 3.6 : 2.4, delay: retraso + 2.1, scrollTrigger: enPantalla('#inicio'),
-    });
-
-    // Necesidades básicas: escritas a mano una por una; la pizza cae con rebote.
-    const nec = gsap.timeline({ paused: true });
-    nec.fromTo('.necesidades p.script', { clipPath: OCULTO }, { clipPath: ESCRITO, duration: 0.55, stagger: 0.42, ease: 'power1.inOut' })
-      .fromTo('.necesidades__fila img', { autoAlpha: 0, y: -80, rotation: -34 }, { autoAlpha: 1, y: 0, rotation: -8, duration: 0.9, ease: 'bounce.out' }, '-=0.1');
-    const inicio = performance.now();
-    ScrollTrigger.create({
-      trigger: '.necesidades', start: 'top 92%', once: true,
-      onEnter: () => nec.delay(Math.max(0, retraso + 1.3 - (performance.now() - inicio) / 1000)).restart(true),
     });
 
     // Parallax leve con el mouse (máx. 10px), solo computadora.
@@ -236,7 +215,7 @@
     const tl = gsap.timeline({ scrollTrigger: unaVez('.anatomia__grid', 'top 72%') });
     tl.from('.anatomia__pizza', { scale: 0.8, rotation: -20, autoAlpha: 0, duration: 1.2, ease: 'back.out(1.4)' });
     orden.forEach((etiqueta, i) => {
-      const flechas = c.desktop ? trazos($$('.flecha path', etiqueta)) : [];
+      const flechas = trazos($$('.flecha path', etiqueta));
       const pos = i ? '-=0.2' : '-=0.5';
       if (flechas.length) tl.to(flechas, { strokeDashoffset: 0, duration: 0.32, stagger: 0.22, ease: 'power1.inOut' }, pos);
       tl.fromTo($('p', etiqueta), { clipPath: OCULTO }, { clipPath: ESCRITO, duration: 0.6, ease: 'power1.inOut' }, flechas.length ? '-=0.1' : pos);
@@ -294,7 +273,7 @@
       const encoge = parseFloat(getComputedStyle(html).getPropertyValue('--header-encoge')) || 0;
       pinTop = $('.header').offsetHeight - encoge;
       html.style.setProperty('--pin-top', `${pinTop}px`);
-      html.style.setProperty('--pin-bottom', `${$('.barra-movil').offsetHeight}px`);
+      html.style.setProperty('--pin-bottom', '0px');
     };
     medir();
     ScrollTrigger.addEventListener('refreshInit', medir);
@@ -369,7 +348,7 @@
       gsap.from($$('.platillo', col), { y: 24, autoAlpha: 0, duration: 0.7, stagger: 0.09, ease: 'expo.out', scrollTrigger: unaVez('.menu-grid', 'top 78%') });
       gsap.fromTo($$('.platillo__puntos', col), { scaleX: 0 }, { scaleX: 1, transformOrigin: '0% 50%', duration: 0.8, stagger: 0.09, delay: 0.25, ease: 'power2.out', scrollTrigger: unaVez('.menu-grid', 'top 78%') });
       const dibujo = $('.menu-col__head img', col);
-      if (c.desktop) gsap.from(dibujo, { scale: 0.7, rotation: -14, autoAlpha: 0, duration: 0.8, ease: 'back.out(2)', scrollTrigger: unaVez(col, 'top 80%') });
+      gsap.from(dibujo, { scale: 0.7, rotation: -14, autoAlpha: 0, duration: 0.8, ease: 'back.out(2)', scrollTrigger: unaVez(col, 'top 80%') });
 
       // Wiggle de la ilustración al pasar por un platillo.
       if (c.fino) {
@@ -382,45 +361,6 @@
       }
     });
 
-    // Margherita: parallax interno + etiqueta que se pega como sticker.
-    const marco = $('.menu-foto__marco');
-    if (c.desktop) gsap.fromTo($('img', marco), { yPercent: -6, scale: 1.14 }, { yPercent: 6, scale: 1.14, ease: 'none', scrollTrigger: { trigger: marco, start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.fromTo('.menu-foto figcaption', { autoAlpha: 0, scale: 1.6, rotation: -26 }, { autoAlpha: 1, scale: 1, rotation: -2, duration: 0.6, delay: 0.3, ease: 'back.out(2.4)', scrollTrigger: unaVez('.menu-foto', 'top 80%') });
-
-    // Pestañas (celular): el fondo rojo se desliza y el panel entra de lado.
-    const tabs = $('.tabs');
-    const activa = () => ($('.tab[aria-selected="true"]', tabs)?.id === 'tab-cafe' ? 'cafe' : 'pizzas');
-    tabs.dataset.activa = activa();
-    const cambiar = (e) => {
-      if (!e.target.closest('.tab')) return;
-      const antes = tabs.dataset.activa;
-      tabs.dataset.activa = activa();
-      if (antes === tabs.dataset.activa) return;
-      const panel = $(`#${$('.tab[aria-selected="true"]', tabs).getAttribute('aria-controls')}`);
-      const dir = tabs.dataset.activa === 'cafe' ? 1 : -1;
-      gsap.fromTo(panel, { x: 36 * dir, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.5, ease: 'expo.out', clearProps: 'transform,opacity,visibility' });
-      ScrollTrigger.refresh(); // cambia el alto de la página
-    };
-    tabs.addEventListener('click', cambiar);
-    limpiar(() => tabs.removeEventListener('click', cambiar));
-  }
-
-  /* ---------------------------------------------------------
-     7. Café
-     --------------------------------------------------------- */
-  function initCafe(c) {
-    gsap.fromTo('.cafe-intro h2', { clipPath: OCULTO }, { clipPath: ESCRITO, duration: 1.5, ease: 'power1.inOut', scrollTrigger: unaVez('.cafe-intro', 'top 72%') });
-    gsap.from('.cafe-intro__txt > :not(h2)', { y: 22, autoAlpha: 0, duration: 0.8, stagger: 0.08, delay: 0.35, ease: 'expo.out', scrollTrigger: unaVez('.cafe-intro', 'top 72%') });
-
-    const ilustracion = $('.cafe-intro__img img');
-    gsap.from(ilustracion, { y: 40, autoAlpha: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: unaVez('.cafe-intro__img', 'top 80%') });
-    if (c.desktop) gsap.fromTo(ilustracion, { yPercent: 8 }, { yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.cafe-intro', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.fromTo('.cafe-intro__img p', { clipPath: OCULTO }, { clipPath: ESCRITO, duration: 1.1, delay: 0.5, ease: 'power1.inOut', scrollTrigger: unaVez('.cafe-intro__img', 'top 80%') });
-
-    // Tarjetas en cascada (sin transición CSS mientras entran, para no pelear con el hover).
-    const tarjetas = $$('.tarjeta');
-    gsap.set(tarjetas, { transition: 'none' });
-    gsap.from(tarjetas, { y: 40, rotation: (i) => [-1.5, 1, -1][i] || 0, autoAlpha: 0, duration: 0.8, stagger: 0.14, ease: 'expo.out', clearProps: 'transform,opacity,visibility,transition', scrollTrigger: unaVez('.tarjetas', 'top 80%') });
   }
 
   /* ---------------------------------------------------------
@@ -508,7 +448,7 @@
     const k = c.movil ? 0.45 : 1;
     gsap.from(fotos, {
       x: (i) => desde[i].x * k, y: (i) => desde[i].y * k, rotation: (i) => desde[i].rotation, autoAlpha: 0,
-      duration: c.movil ? 0.65 : 0.9, stagger: c.movil ? 0.08 : 0.14, ease: 'expo.out', scrollTrigger: unaVez('.collage', 'top 78%'),
+      duration: c.movil ? 0.65 : 0.9, stagger: c.movil ? 0.08 : 0.14, ease: 'expo.out', scrollTrigger: unaVez(fotos[0], 'top 82%'),
     });
     // El parallax queda solo en escritorio: en móvil el dedo marca el ritmo.
     if (c.desktop) {
@@ -532,8 +472,8 @@
 
     // Grano de café corriendo en su lugar.
     const grano = $('.footer__marca img');
-    gsap.to(grano, { keyframes: [{ x: -7, duration: 0.55 }, { x: 7, duration: 0.55 }], ease: 'sine.inOut', repeat: -1, scrollTrigger: enPantalla('.footer') });
-    gsap.to(grano, { y: -5, rotation: 3, duration: 0.14, yoyo: true, repeat: -1, ease: 'power1.out', scrollTrigger: enPantalla('.footer') });
+    gsap.to(grano, { keyframes: [{ x: -7, duration: 0.55 }, { x: 7, duration: 0.55 }], ease: 'sine.inOut', repeat: -1, scrollTrigger: enPantalla('.footer__marca') });
+    gsap.to(grano, { y: -5, rotation: 3, duration: 0.14, yoyo: true, repeat: -1, ease: 'power1.out', scrollTrigger: enPantalla('.footer__marca') });
   }
 
   /* ---------------------------------------------------------
@@ -652,7 +592,6 @@
         if (c.desktop) initProceso(c, limpiar);
         else initProcesoMovil();
         initMenu(c, limpiar);
-        initCafe(c);
         initFacts(c, limpiar);
         initSenales(c);
         initEventos(c);
