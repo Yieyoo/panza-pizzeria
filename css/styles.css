@@ -119,22 +119,8 @@ p, h1, h2, h3, figure, ol { margin: 0; }
 .encabezado { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px; margin-bottom: 48px; }
 .encabezado__izq { display: flex; flex-direction: column; gap: 10px; }
 
-/* ---------- Proceso ---------- */
-.pasos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-.paso { display: flex; flex-direction: column; gap: 14px; }
+/* ---------- Fotos ---------- */
 .foto { width: 100%; object-fit: cover; border: var(--linea); }
-.paso .foto { aspect-ratio: 3 / 4; }
-.paso figcaption { display: flex; align-items: baseline; gap: 10px; }
-.paso__num { font-stretch: 75%; font-weight: 900; font-size: 26px; color: var(--rojo); }
-.paso__txt { font-family: var(--f-mano); font-size: 22px; line-height: 1.2; }
-.foto-ancha { position: relative; margin-top: 40px; }
-.foto-ancha .foto { height: clamp(280px, 34vw, 480px); object-position: center 62%; }
-.foto-ancha figcaption {
-  position: absolute; left: clamp(16px, 3vw, 40px); bottom: clamp(16px, 3vw, 40px);
-  background: var(--crema); border: var(--linea); padding: 10px 18px;
-  font-family: var(--f-script); font-size: clamp(14px, 1.8vw, 22px); line-height: 1.6; color: var(--rojo);
-}
-.desliza { display: none; font-family: var(--f-mano); font-size: 18px; margin-top: 10px; }
 
 /* ---------- Menú ---------- */
 .menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 72px; }
@@ -262,34 +248,6 @@ body::after {
 .plato__mascota { transform-origin: 50% 100%; }
 
 
-/* Proceso: scrollytelling (la clase la pone el JS; sin JS queda el carrusel original) */
-.proceso-activo { overflow: hidden; height: calc(100svh - var(--pin-top, 70px) - var(--pin-bottom, 0px)); }
-.proceso-activo > .contenedor {
-  height: 100%; display: grid; grid-template-columns: minmax(260px, .8fr) minmax(0, 1.5fr); gap: clamp(28px, 5vw, 80px);
-  padding-top: clamp(20px, 5vh, 56px); padding-bottom: clamp(20px, 5vh, 56px);
-}
-.proceso-activo .pasos, .proceso-activo .desliza { display: none; }
-.proceso-activo .encabezado { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 14px; margin: 0; }
-.proceso-stage__info { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: 0; }
-.proceso-stage__reel { display: flex; flex-direction: column; gap: 6px; }
-.proceso-stage__numero, .proceso-stage__texto { display: grid; overflow: hidden; }
-.proceso-stage__numero > span, .proceso-stage__texto > span { grid-area: 1 / 1; }
-.proceso-stage__numero { font: 400 clamp(96px, min(14vw, 22vh), 200px)/.92 var(--f-serif); color: var(--rojo); }
-.proceso-stage__texto { max-width: 340px; font: clamp(24px, 2.4vw, 34px)/1.15 var(--f-mano); }
-.proceso-stage__progreso { position: relative; width: min(100%, 240px); height: 2px; margin-top: 18px; background: rgba(27, 27, 27, .2); }
-.proceso-stage__progreso b { position: absolute; inset: 0; background: var(--rojo); transform: scaleX(0); transform-origin: left; }
-.proceso-stage__progreso i { position: absolute; top: -4px; width: 2px; height: 10px; margin-left: -1px; background: var(--tinta); transition: background .3s; }
-.proceso-stage__progreso i:nth-of-type(1) { left: 0; }
-.proceso-stage__progreso i:nth-of-type(2) { left: 33.333%; }
-.proceso-stage__progreso i:nth-of-type(3) { left: 66.666%; }
-.proceso-stage__progreso i:nth-of-type(4) { left: 100%; }
-.proceso-stage__progreso i.activo { background: var(--rojo); }
-.proceso-stage__fotos { position: relative; min-height: 0; }
-.proceso-stage__fotos > figure { position: absolute; inset: 0; margin: 0; }
-.proceso-activo .proceso-stage__fotos .foto { width: 100%; height: 100%; aspect-ratio: auto; }
-.proceso-stage__fotos .paso figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.proceso-stage__fotos .foto-ancha figcaption { z-index: 2; }
-
 /* Menú */
 .taza { position: relative; display: block; }
 .cafe-vapor { position: absolute; left: 50%; bottom: 82%; width: 44px; height: 40px; margin-left: -22px; overflow: visible; pointer-events: none; }
@@ -327,7 +285,6 @@ body::after {
    TABLET
    ========================================================= */
 @media (max-width: 1024px) {
-  .pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .datos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .menu-grid { gap: 48px; }
@@ -408,19 +365,6 @@ body::after {
   .platillo__precio { font-size: 16px; }
   .platillo__desc { font-size: 14px; }
 
-  /* Proceso: carrusel con fotos horizontales */
-  .carrusel {
-    display: flex !important; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
-    margin: 0 calc(var(--pad-x) * -1); padding: 0 var(--pad-x) 6px; scroll-padding: 0 var(--pad-x);
-    border: 0 !important;
-  }
-  .carrusel > * { flex: 0 0 84%; min-width: 0; scroll-snap-align: start; }
-  .desliza { display: block; }
-  .paso .foto { aspect-ratio: 4 / 3; }
-  .foto-ancha { margin-top: 24px; }
-  .foto-ancha .foto { height: auto; aspect-ratio: 4 / 3; }
-
   /* Fun facts: mosaico compacto 2x4, cabe en una pantalla */
   #facts .contenedor { padding-top: 28px; padding-bottom: 28px; }
   .facts-head { flex-wrap: nowrap; gap: 12px; margin-bottom: 14px; }
@@ -432,7 +376,7 @@ body::after {
   .fact { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr; align-items: start; gap: 4px 6px; min-height: 0; padding: 9px 10px; }
   .fact__num { font-size: 11px; }
   .fact__img { grid-column: 2; grid-row: 1; height: 34px; justify-content: flex-end; }
-  .fact__img img { max-height: 34px !important; max-width: 52px; }
+  .fact__img img { height: 34px !important; max-height: 34px !important; width: auto; min-width: 0; max-width: 56px; object-fit: contain; }
   .fact__txt { grid-column: 1 / -1; font-size: 12.5px; line-height: 1.2; }
   .fact__mil { font-size: 26px; }
   .fact--cta { display: flex; justify-content: space-between; gap: 2px; }
