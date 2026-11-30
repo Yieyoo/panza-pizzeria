@@ -306,8 +306,8 @@
       scrollTrigger: {
         trigger: seccion,
         start: () => `top ${pinTop}px`,
-        end: () => `+=${innerHeight * (c.movil ? 2.5 : 3.6)}`,
-        pin: true, scrub: 0.3, anticipatePin: 1, invalidateOnRefresh: true,
+        end: () => `+=${innerHeight * (c.movil ? 1.6 : 2.4)}`,
+        pin: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true,
         onUpdate: () => {
           const paso = Math.min(3, Math.floor(tl.time() + 0.25));
           if (paso === pasoAnterior) return;
